@@ -1,8 +1,9 @@
-import express from 'express';
+import express, { type RequestHandler } from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
+import * as helmetImport from 'helmet';
+import type { HelmetOptions } from 'helmet';
 import cookieParser from 'cookie-parser';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { corsOrigins } from './config/env.js';
 import { errorHandler } from './lib/errors.js';
 import authRoutes from './routes/auth.js';
@@ -11,6 +12,11 @@ import driverRoutes from './routes/driver.js';
 import transitRoutes from './routes/transit.js';
 import waitRequestRoutes from './routes/waitRequests.js';
 import profileRoutes from './routes/profile.js';
+
+type HelmetFactory = (options?: Readonly<HelmetOptions>) => RequestHandler;
+const helmet: HelmetFactory =
+  (helmetImport as unknown as { default?: HelmetFactory }).default ??
+  (helmetImport as unknown as HelmetFactory);
 
 export function createApp() {
   const app = express();

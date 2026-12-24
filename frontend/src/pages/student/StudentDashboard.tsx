@@ -117,6 +117,33 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
 
   const selectedStopIdRef = useRef(selectedStopId);
   selectedStopIdRef.current = selectedStopId;
+  // Preserve student's personal missed-bus marks against public Socket.IO broadcasts
+  const missedTripsByStopRef = useRef<Map<string, Set<string>>>(new Map());
+
+  const applyLocalMissedFilter = useCallback((payload: StopArrivalsResponse): StopArrivalsResponse => {
+    const missedSet = missedTripsByStopRef.current.get(payload.stop.id);
+    if (!missedSet || missedSet.size === 0) return payload;
+    const stillUpcoming = payload.upcoming
+      .filter((b) => !missedSet.has(b.tripId))
+      .map((b, idx) => ({ ...b, isFirstArriving: idx === 0 }));
+    const movedToMissed = payload.upcoming
+      .filter((b) => missedSet.has(b.tripId))
+      .map((b) => ({
+        ...b,
+        status: 'MISSED' as const,
+        isEligible: false,
+        isFirstArriving: false,
+        etaSeconds: null,
+        etaLabel: 'Missed',
+      }));
+    const existingOther = payload.other.filter((o) => !movedToMissed.some((m) => m.tripId === o.tripId));
+    return {
+      ...payload,
+      firstArriving: stillUpcoming[0] ?? null,
+      upcoming: stillUpcoming,
+      other: [...movedToMissed, ...existingOther],
+    };
+  }, []);
 
   // Load initial routes, stops, live buses
   const loadBaseData = useCallback(async (coords?: { lat: number; lng: number } | null) => {
@@ -152,6 +179,8 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
     try {
       const res = await apiRequest<StopArrivalsResponse>(`/transit/stops/${stopId}/arrivals`);
       setArrivals(res);
+      const missedSet = new Set(res.other.filter((o) => o.status === 'MISSED').map((o) => o.tripId));
+      missedTripsByStopRef.current.set(stopId, missedSet);
     } catch {
       // silent refresh retry on next tick
     } finally {
@@ -261,8 +290,8 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
 
   // Fetch personal catch-up plan whenever student location or selected stop changes
   const fetchCatchUpPlan = useCallback(
-    async (stopId: string, coords: { lat: number; lng: number }, tripId?: string) => {
-      if (!stopId) return;
+    async (stopId: string, coords: { lat: number; lng: number }, tripId?: string): Promise<CatchUpPlan | null> => {
+      if (!stopId) return null;
       try {
         const plan = await apiRequest<CatchUpPlan>('/transit/catch-up-plan', {
           method: 'POST',
@@ -276,8 +305,9 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
             notify('info', plan.notification.title, plan.notification.message);
           }
         }
+        return plan;
       } catch {
-        // retry on next tick
+        return null;
       }
     },
     [notify],
@@ -286,11 +316,15 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
   // Check eligibility & catch-up plan whenever user location, selected stop, or active bus changes
   useEffect(() => {
     if (!selectedStopId || !userLocation) return;
-    void fetchCatchUpPlan(selectedStopId, userLocation);
-    if (mode === 'STUDENT') {
-      const targetStopForWait = catchUpPlan?.recommendedStop?.id ?? selectedStopId;
+    let active = true;
+    void fetchCatchUpPlan(selectedStopId, userLocation).then((plan) => {
+      if (!active || mode !== 'STUDENT') return;
+      const targetStopForWait = plan?.recommendedStop?.id ?? selectedStopId;
       void checkEligibility(targetStopForWait, userLocation);
-    }
+    });
+    return () => {
+      active = false;
+    };
   }, [mode, selectedStopId, userLocation?.lat, userLocation?.lng, arrivals?.firstArriving?.tripId, arrivals?.firstArriving?.etaSeconds]);
 
   // Periodically refresh catch-up ETAs every 12s while user location is available
@@ -341,8 +375,8 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
         return {
           ...prev,
           firstArriving: patch(prev.firstArriving),
-          upcoming: prev.upcoming.map((u) => patch(u)!),
-          other: prev.other.map((o) => patch(o)!),
+          upcoming: prev.upcoming.map((u) => patch(u) ?? u),
+          other: prev.other.map((o) => patch(o) ?? o),
         };
       });
       // Follow live bus on map if user toggled Follow
@@ -364,7 +398,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
 
     const onArrivalsUpdated = (payload: StopArrivalsResponse) => {
       if (payload.stop?.id === selectedStopIdRef.current) {
-        setArrivals(payload);
+        setArrivals(applyLocalMissedFilter(payload));
       }
     };
 
@@ -393,7 +427,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
       socket.off('arrivals:updated', onArrivalsUpdated);
       socket.off('wait:update', onWaitUpdate);
     };
-  }, [socket, loadBaseData, fetchArrivals, notify, userLocation, checkEligibility, followingTripId]);
+  }, [socket, loadBaseData, fetchArrivals, notify, userLocation, checkEligibility, followingTripId, applyLocalMissedFilter]);
 
   // Countdown timer for active PENDING wait request
   useEffect(() => {
@@ -404,11 +438,14 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
     const update = () => {
       const secs = Math.max(0, Math.ceil((new Date(activeWaitRequest.expiresAt).getTime() - Date.now()) / 1000));
       setCountdown(secs);
+      if (secs === 0) {
+        void fetchWaitRequests();
+      }
     };
     update();
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
-  }, [activeWaitRequest]);
+  }, [activeWaitRequest, fetchWaitRequests]);
 
   const selectedStop = useMemo(
     () => stops.find((s) => s.id === selectedStopId) ?? null,
@@ -470,6 +507,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
       routeColor: activeRoute?.colorHex ?? s.routeColor,
       landmark: s.landmark,
       isSelected: s.id === selectedStopId,
+      isNext: Boolean(catchUpPlan?.recommendedStop && s.id === catchUpPlan.recommendedStop.id && s.id !== selectedStopId),
     }));
   }, [routes, stops, selectedStop, selectedStopId]);
 
@@ -528,6 +566,9 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
   const handleMarkMissed = async (tripId: string) => {
     if (!selectedStopId) return;
     try {
+      const existing = missedTripsByStopRef.current.get(selectedStopId) ?? new Set<string>();
+      existing.add(tripId);
+      missedTripsByStopRef.current.set(selectedStopId, existing);
       const updated = await apiRequest<StopArrivalsResponse>(`/transit/stops/${selectedStopId}/missed`, {
         method: 'POST',
         body: JSON.stringify({ tripId }),
@@ -545,6 +586,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
   const handleUndoMissed = async (tripId: string) => {
     if (!selectedStopId) return;
     try {
+      missedTripsByStopRef.current.get(selectedStopId)?.delete(tripId);
       const updated = await apiRequest<StopArrivalsResponse>(`/transit/stops/${selectedStopId}/missed/${tripId}`, {
         method: 'DELETE',
       });
@@ -888,7 +930,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                   </div>
 
                   {/* ARRIVE IN 2 MINS button for the recommended boarding point */}
-                  {mode === 'STUDENT' && catchUpPlan.bus && catchUpPlan.recommendedStop.canRequestArriveIn2Min && !activeWaitRequest && (
+                  {mode === 'STUDENT' && catchUpPlan.bus && catchUpPlan.recommendedStop.canRequestArriveIn2Min && (!activeWaitRequest || activeWaitRequest.status !== 'PENDING') && (
                     <Button
                       className="mt-3 w-full"
                       size="lg"

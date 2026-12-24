@@ -226,7 +226,7 @@ export async function recordGpsUpdate(input: GpsUpdateInput) {
         lastSource: input.source,
         passedStopSequence,
         currentStopSequence,
-        isSimulated: input.source === 'SIMULATED' ? true : trip.isSimulated,
+        isSimulated: input.source === 'SIMULATED',
       },
     }),
     prisma.busLocation.create({

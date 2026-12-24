@@ -9,3 +9,4 @@ frontend/.env
 coverage/
 .DS_Store
 backend/prisma/migrations/*.tmp
+*.tsbuildinfo

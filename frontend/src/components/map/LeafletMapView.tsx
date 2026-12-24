@@ -5,6 +5,16 @@ import { formatSpeedKmh, formatRelativeTime } from '../../lib/format';
 
 const DEFAULT_CENTER: [number, number] = [12.87020, 80.22642];
 
+function escapeHtml(value: string | null | undefined): string {
+  if (!value) return '';
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function busStatusStyle(status: string | undefined, color: string | undefined) {
   switch (status) {
     case 'FIRST':
@@ -205,9 +215,9 @@ export function LeafletMapView({
       const marker = L.marker([stop.lat, stop.lng], { icon }).addTo(layers.stops);
       marker.bindPopup(`
         <div style="min-width:150px">
-          <div style="font-weight:700;color:#1E1B4B;font-size:13px">${stop.sequenceOrder}. ${stop.stopName}</div>
-          ${stop.landmark ? `<div style="color:#64748B;font-size:11px;margin-top:2px">${stop.landmark}</div>` : ''}
-          ${stop.routeCode ? `<div style="margin-top:4px;font-size:10px;font-weight:600;color:#7C3AED">${stop.routeCode}</div>` : ''}
+          <div style="font-weight:700;color:#1E1B4B;font-size:13px">${stop.sequenceOrder}. ${escapeHtml(stop.stopName)}</div>
+          ${stop.landmark ? `<div style="color:#64748B;font-size:11px;margin-top:2px">${escapeHtml(stop.landmark)}</div>` : ''}
+          ${stop.routeCode ? `<div style="margin-top:4px;font-size:10px;font-weight:600;color:#7C3AED">${escapeHtml(stop.routeCode)}</div>` : ''}
         </div>
       `);
       marker.on('click', () => onStopClickRef.current?.(stop));
@@ -239,8 +249,8 @@ export function LeafletMapView({
             box-shadow:0 6px 18px rgba(76,29,149,0.22);
           ">
             <span style="width:7px;height:7px;border-radius:9999px;background:${st.dot};flex-shrink:0;"></span>
-            <span>${bus.busNumber}</span>
-            ${bus.etaLabel ? `<span style="font-size:10px;font-weight:600;opacity:${bus.status === 'FIRST' ? '0.92' : '0.72'}">· ${bus.etaLabel.replace(' away', '')}</span>` : ''}
+            <span>${escapeHtml(bus.busNumber)}</span>
+            ${bus.etaLabel ? `<span style="font-size:10px;font-weight:600;opacity:${bus.status === 'FIRST' ? '0.92' : '0.72'}">· ${escapeHtml(bus.etaLabel.replace(' away', ''))}</span>` : ''}
             ${bus.isSimulated ? `<span style="font-size:8px;background:rgba(245,158,11,0.22);color:${bus.status === 'FIRST' ? '#FEF3C7' : '#92400E'};padding:1px 4px;border-radius:4px;font-weight:800;">SIM</span>` : ''}
           </div>
           ${st.badge ? `<div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#1E1B4B;color:#FFF;font-size:8px;font-weight:800;padding:1px 6px;border-radius:999px;letter-spacing:0.04em;white-space:nowrap;">${st.badge}</div>` : ''}
@@ -257,17 +267,17 @@ export function LeafletMapView({
       marker.bindPopup(`
         <div style="min-width:190px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <strong style="color:#1E1B4B;font-size:13px">${bus.busNumber} · ${bus.busName}</strong>
+            <strong style="color:#1E1B4B;font-size:13px">${escapeHtml(bus.busNumber)} · ${escapeHtml(bus.busName)}</strong>
             ${bus.isSimulated ? '<span style="background:#FEF3C7;color:#92400E;font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px;">SIMULATED</span>' : '<span style="background:#DCFCE7;color:#166534;font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px;">LIVE GPS</span>'}
           </div>
-          ${bus.etaLabel ? `<div style="margin-top:4px;font-weight:700;color:#7C3AED;font-size:12px">${bus.etaLabel}</div>` : ''}
+          ${bus.etaLabel ? `<div style="margin-top:4px;font-weight:700;color:#7C3AED;font-size:12px">${escapeHtml(bus.etaLabel)}</div>` : ''}
           <div style="margin-top:4px;color:#64748B;font-size:11px;line-height:1.5">
-            ${bus.nextStopName ? `Next: <strong style="color:#1E1B4B">${bus.nextStopName}</strong><br/>` : ''}
+            ${bus.nextStopName ? `Next: <strong style="color:#1E1B4B">${escapeHtml(bus.nextStopName)}</strong><br/>` : ''}
             Speed: ${formatSpeedKmh(bus.speedMps)}<br/>
             Coords: <span style="font-family:monospace;color:#1E1B4B">${bus.lat.toFixed(5)}, ${bus.lng.toFixed(5)}</span><br/>
             Updated: ${formatRelativeTime(bus.lastLocationAt)}
           </div>
-          <a href="https://www.google.com/maps?q=${bus.lat},${bus.lng}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#7C3AED;text-decoration:none;">Open live location in Google Maps ↗</a>
+          <a href="https://www.google.com/maps?q=${encodeURIComponent(String(bus.lat))},${encodeURIComponent(String(bus.lng))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#7C3AED;text-decoration:none;">Open live location in Google Maps ↗</a>
         </div>
       `);
       marker.on('click', () => onBusClickRef.current?.(bus));

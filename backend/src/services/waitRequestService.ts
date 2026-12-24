@@ -204,7 +204,7 @@ export async function createWaitRequest(
       status: 'PENDING',
       studentWalkEtaSecs: eligibility.studentWalkEtaSeconds ?? 120,
       busEtaAtRequestSecs: eligibility.targetBus.etaSeconds,
-      requestedWaitSeconds: 60,
+      requestedWaitSeconds: 120,
       expiresAt,
     },
     include: {

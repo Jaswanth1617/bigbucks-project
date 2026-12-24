@@ -174,6 +174,17 @@ router.post(
   asyncHandler(async (req: AuthenticatedRequest, res) => {
     const isSimulated = req.body?.isSimulated === true;
     const trip = await startDriverTrip(req.user!.driverId!, isSimulated);
+    // If driver starts real live GPS on a bus that had a demo simulation running, stop the simulation immediately
+    if (!isSimulated) {
+      stopSimulation(trip.id);
+      if (trip.isSimulated) {
+        await prisma.trip.update({
+          where: { id: trip.id },
+          data: { isSimulated: false },
+        });
+        trip.isSimulated = false;
+      }
+    }
     res.status(201).json({ trip });
   }),
 );

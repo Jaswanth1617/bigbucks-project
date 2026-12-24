@@ -1,0 +1,379 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// ENUMS
+// ============================================================
+
+enum UserRole {
+  ADMIN
+  DRIVER
+  STUDENT
+  TEACHER
+}
+
+enum TripStatus {
+  SCHEDULED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum WaitRequestStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+}
+
+enum LocationSource {
+  GPS
+  SIMULATED
+}
+
+enum BoardingEventType {
+  MISSED
+  BOARDED
+}
+
+enum NotificationType {
+  WAIT_REQUEST
+  WAIT_RESPONSE
+  TRIP_STATUS
+  SYSTEM
+  PASSWORD_RESET
+}
+
+// ============================================================
+// 1. USERS (central auth identity)
+// ============================================================
+
+model User {
+  id                  String    @id @default(cuid())
+  role                UserRole
+  username            String?   @unique // Used by Admin login
+  displayName         String    @map("display_name")
+  email               String?   @unique
+  phone               String?
+  passwordHash        String    @map("password_hash")
+  mustChangePassword  Boolean   @default(false) @map("must_change_password")
+  isActive            Boolean   @default(true) @map("is_active")
+  lastLoginAt         DateTime? @map("last_login_at")
+  resetTokenHash      String?   @map("reset_token_hash")
+  resetTokenExpiresAt DateTime? @map("reset_token_expires_at")
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  student        Student?
+  teacher        Teacher?
+  driver         Driver?
+  notifications  Notification[]
+  boardingEvents BoardingEvent[]
+
+  @@index([role, isActive])
+  @@map("users")
+}
+
+// ============================================================
+// 2. STUDENTS
+// ============================================================
+
+model Student {
+  id                 String   @id @default(cuid())
+  userId             String   @unique @map("user_id")
+  registrationNumber String   @unique @map("registration_number")
+  studentName        String   @map("student_name")
+  department         String?
+  yearOfStudy        Int?     @map("year_of_study")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  waitRequests WaitRequest[]
+
+  @@index([studentName])
+  @@map("students")
+}
+
+// ============================================================
+// 3. TEACHERS
+// ============================================================
+
+model Teacher {
+  id          String   @id @default(cuid())
+  userId      String   @unique @map("user_id")
+  teacherId   String   @unique @map("teacher_id")
+  teacherName String   @map("teacher_name")
+  department  String?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([teacherName])
+  @@map("teachers")
+}
+
+// ============================================================
+// 4. DRIVERS
+// ============================================================
+
+model Driver {
+  id            String   @id @default(cuid())
+  userId        String   @unique @map("user_id")
+  driverName    String   @map("driver_name")
+  licenseNumber String?  @map("license_number")
+  phone         String?
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignments BusAssignment[]
+  trips       Trip[]
+
+  @@index([driverName])
+  @@map("drivers")
+}
+
+// ============================================================
+// 5. BUSES
+// ============================================================
+
+model Bus {
+  id                 String   @id @default(cuid())
+  busNumber          String   @unique @map("bus_number")
+  busName            String   @map("bus_name")
+  registrationPlate  String?  @map("registration_plate")
+  capacity           Int      @default(45)
+  isActive           Boolean  @default(true) @map("is_active")
+  currentRouteId     String?  @map("current_route_id")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  currentRoute Route?          @relation(fields: [currentRouteId], references: [id], onDelete: SetNull)
+  assignments  BusAssignment[]
+  trips        Trip[]
+  locations    BusLocation[]
+  waitRequests WaitRequest[]
+
+  @@index([isActive, currentRouteId])
+  @@map("buses")
+}
+
+// ============================================================
+// 6. ROUTES
+// ============================================================
+
+model Route {
+  id          String   @id @default(cuid())
+  routeCode   String   @unique @map("route_code")
+  name        String
+  description String?
+  direction   String   @default("TO_COLLEGE") // TO_COLLEGE | FROM_COLLEGE | LOOP
+  colorHex    String   @default("#155EEF") @map("color_hex")
+  isActive    Boolean  @default(true) @map("is_active")
+  // Encoded or JSON array of polyline points [lat, lng][] cached when stops change
+  polylineJson String? @map("polyline_json")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  stops RouteStop[]
+  buses Bus[]
+  trips Trip[]
+
+  @@index([isActive])
+  @@map("routes")
+}
+
+// ============================================================
+// 7. ROUTE STOPS (ordered stops belonging to a route)
+// Also supports reusing stop names/coords across routes.
+// ============================================================
+
+model RouteStop {
+  id                   String   @id @default(cuid())
+  routeId              String   @map("route_id")
+  stopName             String   @map("stop_name")
+  landmark             String?
+  latitude             Float
+  longitude            Float
+  sequenceOrder        Int      @map("sequence_order")
+  expectedOffsetMins   Int?     @map("expected_offset_mins")
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+
+  route          Route           @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  waitRequests   WaitRequest[]
+  boardingEvents BoardingEvent[]
+
+  @@unique([routeId, sequenceOrder])
+  @@index([routeId, sequenceOrder])
+  @@index([stopName])
+  @@index([latitude, longitude])
+  @@map("route_stops")
+}
+
+// ============================================================
+// 8. BUS ASSIGNMENTS (driver <-> bus history & active link)
+// ============================================================
+
+model BusAssignment {
+  id         String    @id @default(cuid())
+  busId      String    @map("bus_id")
+  driverId   String    @map("driver_id")
+  isActive   Boolean   @default(true) @map("is_active")
+  assignedAt DateTime  @default(now()) @map("assigned_at")
+  endedAt    DateTime? @map("ended_at")
+
+  bus    Bus    @relation(fields: [busId], references: [id], onDelete: Cascade)
+  driver Driver @relation(fields: [driverId], references: [id], onDelete: Cascade)
+
+  @@index([busId, isActive])
+  @@index([driverId, isActive])
+  @@map("bus_assignments")
+}
+
+// ============================================================
+// 9. TRIPS
+// ============================================================
+
+model Trip {
+  id                  String     @id @default(cuid())
+  busId               String     @map("bus_id")
+  driverId            String     @map("driver_id")
+  routeId             String     @map("route_id")
+  status              TripStatus @default(SCHEDULED)
+  isSimulated         Boolean    @default(false) @map("is_simulated")
+  startedAt           DateTime?  @map("started_at")
+  pausedAt            DateTime?  @map("paused_at")
+  endedAt             DateTime?  @map("ended_at")
+  lastLat             Float?     @map("last_lat")
+  lastLng             Float?     @map("last_lng")
+  lastSpeedMps        Float?     @map("last_speed_mps")
+  lastHeading         Float?     @map("last_heading")
+  lastAccuracyMeters  Float?     @map("last_accuracy_meters")
+  lastLocationAt      DateTime?  @map("last_location_at")
+  lastSource          LocationSource? @map("last_source")
+  // Furthest stop sequence the bus has reached/passed along this trip's route
+  passedStopSequence  Int        @default(0) @map("passed_stop_sequence")
+  currentStopSequence Int        @default(0) @map("current_stop_sequence")
+  createdAt           DateTime   @default(now()) @map("created_at")
+  updatedAt           DateTime   @updatedAt @map("updated_at")
+
+  bus            Bus             @relation(fields: [busId], references: [id], onDelete: Cascade)
+  driver         Driver          @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  route          Route           @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  locations      BusLocation[]
+  waitRequests   WaitRequest[]
+  boardingEvents BoardingEvent[]
+
+  @@index([status, busId])
+  @@index([status, routeId])
+  @@index([driverId, status])
+  @@map("trips")
+}
+
+// ============================================================
+// 10. BUS LOCATIONS (bounded GPS history per active trip)
+// ============================================================
+
+model BusLocation {
+  id             String         @id @default(cuid())
+  tripId         String         @map("trip_id")
+  busId          String         @map("bus_id")
+  latitude       Float
+  longitude      Float
+  speedMps       Float?         @map("speed_mps")
+  heading        Float?
+  accuracyMeters Float?         @map("accuracy_meters")
+  source         LocationSource @default(GPS)
+  recordedAt     DateTime       @default(now()) @map("recorded_at")
+
+  trip Trip @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  bus  Bus  @relation(fields: [busId], references: [id], onDelete: Cascade)
+
+  @@index([tripId, recordedAt(sort: Desc)])
+  @@index([busId, recordedAt(sort: Desc)])
+  @@index([recordedAt])
+  @@map("bus_locations")
+}
+
+// ============================================================
+// 11. WAIT REQUESTS (Student -> Specific approaching bus)
+// ============================================================
+
+model WaitRequest {
+  id                   String            @id @default(cuid())
+  studentId            String            @map("student_id")
+  busId                String            @map("bus_id")
+  tripId               String            @map("trip_id")
+  stopId               String            @map("stop_id")
+  status               WaitRequestStatus @default(PENDING)
+  studentWalkEtaSecs   Int               @map("student_walk_eta_secs")
+  busEtaAtRequestSecs  Int               @map("bus_eta_at_request_secs")
+  requestedWaitSeconds Int               @default(60) @map("requested_wait_seconds")
+  driverNote           String?           @map("driver_note")
+  respondedAt          DateTime?         @map("responded_at")
+  expiresAt            DateTime          @map("expires_at")
+  createdAt            DateTime          @default(now()) @map("created_at")
+  updatedAt            DateTime          @updatedAt @map("updated_at")
+
+  student Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  bus     Bus       @relation(fields: [busId], references: [id], onDelete: Cascade)
+  trip    Trip      @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  stop    RouteStop @relation(fields: [stopId], references: [id], onDelete: Cascade)
+
+  @@index([studentId, status])
+  @@index([tripId, status])
+  @@index([busId, status])
+  @@index([expiresAt, status])
+  @@map("wait_requests")
+}
+
+// ============================================================
+// 12. NOTIFICATIONS
+// ============================================================
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String           @map("user_id")
+  type      NotificationType @default(SYSTEM)
+  title     String
+  message   String
+  dataJson  String?          @map("data_json")
+  isRead    Boolean          @default(false) @map("is_read")
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt(sort: Desc)])
+  @@map("notifications")
+}
+
+// ============================================================
+// 13. BOARDING EVENTS (e.g. "I missed this bus" or boarded)
+// ============================================================
+
+model BoardingEvent {
+  id        String            @id @default(cuid())
+  userId    String            @map("user_id")
+  tripId    String            @map("trip_id")
+  stopId    String            @map("stop_id")
+  eventType BoardingEventType @map("event_type")
+  createdAt DateTime          @default(now()) @map("created_at")
+
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trip Trip      @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  stop RouteStop @relation(fields: [stopId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tripId, stopId, eventType])
+  @@index([userId, tripId, stopId])
+  @@map("boarding_events")
+}

@@ -166,14 +166,14 @@ export function AdminOverviewPage() {
             <Link
               key={k.label}
               to={k.to}
-              className="group rounded-2xl border border-[#ECE8F6] bg-white p-4 shadow-[0_6px_18px_-12px_rgba(109,40,217,0.12)] transition-all hover:border-[#7C3AED]"
+              className="group rounded-2xl border border-[#DCE6E1] bg-white p-4 shadow-[0_6px_18px_-12px_rgba(13,59,46,0.12)] transition-all hover:border-[#0D3B2E]"
             >
               <div className="flex items-center justify-between">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3EEFF] text-[#7C3AED]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E0F5EC] text-[#0D3B2E]">
                   <Icon className="h-4 w-4" />
                 </div>
               </div>
-              <p className="mt-3 text-2xl font-extrabold tracking-tight text-[#1E1B4B]">{k.value}</p>
+              <p className="mt-3 text-2xl font-extrabold tracking-tight text-[#0C211B]">{k.value}</p>
               <p className="mt-0.5 text-[11px] font-semibold text-[#475569]">{k.label}</p>
               <p className="text-[10px] text-[#64748B]">{k.sub}</p>
             </Link>
@@ -184,8 +184,8 @@ export function AdminOverviewPage() {
       {/* Live Fleet Map */}
       <div className="mb-5">
         <div className="mb-2 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-[#1E1B4B]">Live Fleet Map</h2>
-          <Link to="/admin/trips" className="text-xs font-semibold text-[#7C3AED] hover:underline">
+          <h2 className="text-sm font-bold text-[#0C211B]">Live Fleet Map</h2>
+          <Link to="/admin/trips" className="text-xs font-semibold text-[#0D3B2E] hover:underline">
             Open trip monitor →
           </Link>
         </div>
@@ -227,16 +227,16 @@ export function AdminOverviewPage() {
       {/* Tables Row */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card padded={false} className="overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#F0ECF8] px-5 py-3.5">
-            <h3 className="text-sm font-bold text-[#1E1B4B]">Recent Trips</h3>
-            <Link to="/admin/trips" className="text-xs font-semibold text-[#7C3AED] hover:underline">View all</Link>
+          <div className="flex items-center justify-between border-b border-[#E5ECE8] px-5 py-3.5">
+            <h3 className="text-sm font-bold text-[#0C211B]">Recent Trips</h3>
+            <Link to="/admin/trips" className="text-xs font-semibold text-[#0D3B2E] hover:underline">View all</Link>
           </div>
           {data.recentTrips.length === 0 ? (
             <p className="p-6 text-center text-xs text-[#64748B]">No trips recorded yet. Sign in as a driver to start a trip.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FCFBFF] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                <thead className="bg-[#F8FBFA] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
                   <tr>
                     <th className="px-4 py-2.5">Bus</th>
                     <th className="px-4 py-2.5">Driver</th>
@@ -244,10 +244,10 @@ export function AdminOverviewPage() {
                     <th className="px-4 py-2.5">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F4F0FA]">
+                <tbody className="divide-y divide-[#ECF2EF]">
                   {data.recentTrips.map((t) => (
-                    <tr key={t.id} className="hover:bg-[#FCFBFF]">
-                      <td className="px-4 py-3 font-semibold text-[#1E1B4B]">
+                    <tr key={t.id} className="hover:bg-[#F8FBFA]">
+                      <td className="px-4 py-3 font-semibold text-[#0C211B]">
                         {t.busNumber}
                         {t.isSimulated && <Badge tone="amber" className="ml-1.5">SIM</Badge>}
                       </td>
@@ -267,16 +267,16 @@ export function AdminOverviewPage() {
         </Card>
 
         <Card padded={false} className="overflow-hidden">
-          <div className="flex items-center justify-between border-b border-[#F0ECF8] px-5 py-3.5">
-            <h3 className="text-sm font-bold text-[#1E1B4B]">Recent Wait Requests</h3>
-            <Link to="/admin/wait-requests" className="text-xs font-semibold text-[#7C3AED] hover:underline">View all</Link>
+          <div className="flex items-center justify-between border-b border-[#E5ECE8] px-5 py-3.5">
+            <h3 className="text-sm font-bold text-[#0C211B]">Recent Wait Requests</h3>
+            <Link to="/admin/wait-requests" className="text-xs font-semibold text-[#0D3B2E] hover:underline">View all</Link>
           </div>
           {data.recentWaitRequests.length === 0 ? (
             <p className="p-6 text-center text-xs text-[#64748B]">No wait requests submitted yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FCFBFF] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                <thead className="bg-[#F8FBFA] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
                   <tr>
                     <th className="px-4 py-2.5">Student</th>
                     <th className="px-4 py-2.5">Bus / Stop</th>
@@ -284,15 +284,15 @@ export function AdminOverviewPage() {
                     <th className="px-4 py-2.5">When</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F4F0FA]">
+                <tbody className="divide-y divide-[#ECF2EF]">
                   {data.recentWaitRequests.map((w) => (
-                    <tr key={w.id} className="hover:bg-[#FCFBFF]">
+                    <tr key={w.id} className="hover:bg-[#F8FBFA]">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#1E1B4B]">{w.studentName}</p>
+                        <p className="font-semibold text-[#0C211B]">{w.studentName}</p>
                         <p className="text-[10px] text-[#64748B]">{w.registrationNumber}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#4C1D95]">{w.busNumber}</p>
+                        <p className="font-semibold text-[#0D3B2E]">{w.busNumber}</p>
                         <p className="text-[10px] text-[#64748B]">{w.stopName}</p>
                       </td>
                       <td className="px-4 py-3">

@@ -16,9 +16,9 @@ export function ProtectedRoute({
 
   if (loading) {
     return (
-      <div className="flex min-h-[100dvh] items-center justify-center bg-[#FAFAFE]">
+      <div className="flex min-h-[100dvh] items-center justify-center bg-[#F4F7F5]">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-3 border-[#ECE8F6] border-t-[#7C3AED]" />
+          <div className="h-9 w-9 animate-spin rounded-full border-3 border-[#DCE6E1] border-t-[#0D3B2E]" />
           <p className="text-sm font-medium text-[#64748B]">Verifying session…</p>
         </div>
       </div>

@@ -85,13 +85,13 @@ export function ProfileSettingsPage() {
         <div className="space-y-5 lg:col-span-6">
           <Card>
             <div className="mb-4 flex items-center gap-2">
-              <User className="h-4 w-4 text-[#7C3AED]" />
-              <h2 className="text-sm font-bold text-[#1E1B4B]">Account Information</h2>
+              <User className="h-4 w-4 text-[#0D3B2E]" />
+              <h2 className="text-sm font-bold text-[#0C211B]">Account Information</h2>
             </div>
-            <div className="mb-4 grid grid-cols-2 gap-3 rounded-xl bg-[#FAFAFE] p-3.5 text-xs">
+            <div className="mb-4 grid grid-cols-2 gap-3 rounded-xl bg-[#F4F7F5] p-3.5 text-xs">
               <div>
                 <p className="text-[10px] font-semibold uppercase text-[#64748B]">Name</p>
-                <p className="mt-0.5 font-bold text-[#1E1B4B]">{user?.displayName}</p>
+                <p className="mt-0.5 font-bold text-[#0C211B]">{user?.displayName}</p>
               </div>
               <div>
                 <p className="text-[10px] font-semibold uppercase text-[#64748B]">Role</p>
@@ -107,20 +107,20 @@ export function ProfileSettingsPage() {
 
           <Card>
             <div className="mb-3 flex items-center gap-2">
-              <Map className="h-4 w-4 text-[#7C3AED]" />
-              <h2 className="text-sm font-bold text-[#1E1B4B]">Map & Routing Providers</h2>
+              <Map className="h-4 w-4 text-[#0D3B2E]" />
+              <h2 className="text-sm font-bold text-[#0C211B]">Map & Routing Providers</h2>
             </div>
             <div className="space-y-2 text-xs text-[#475569]">
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAFAFE] px-3 py-2.5">
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#F4F7F5] px-3 py-2.5">
                 <span className="font-medium">Interactive Map</span>
-                <span className="text-right font-semibold text-[#4C1D95]">{getActiveMapProviderLabel()}</span>
+                <span className="text-right font-semibold text-[#0D3B2E]">{getActiveMapProviderLabel()}</span>
               </div>
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#FAFAFE] px-3 py-2.5">
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[#F4F7F5] px-3 py-2.5">
                 <span className="font-medium">ETA Routing Service</span>
-                <span className="text-right font-semibold text-[#4C1D95]">{routingLabel || 'Configured via backend'}</span>
+                <span className="text-right font-semibold text-[#0D3B2E]">{routingLabel || 'Configured via backend'}</span>
               </div>
               <div className="flex items-start gap-2 pt-2 text-[11px] text-[#64748B]">
-                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7C3AED]" />
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0D3B2E]" />
                 <span>API keys remain strictly in environment variables and are never hardcoded in source files.</span>
               </div>
             </div>
@@ -130,8 +130,8 @@ export function ProfileSettingsPage() {
         <div className="space-y-5 lg:col-span-6">
           <Card>
             <div className="mb-4 flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-[#7C3AED]" />
-              <h2 className="text-sm font-bold text-[#1E1B4B]">Change Password</h2>
+              <KeyRound className="h-4 w-4 text-[#0D3B2E]" />
+              <h2 className="text-sm font-bold text-[#0C211B]">Change Password</h2>
             </div>
             <form onSubmit={changePassword} className="space-y-3">
               <Input
@@ -156,7 +156,7 @@ export function ProfileSettingsPage() {
           <Card>
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-bold text-[#1E1B4B]">Session</p>
+                <p className="text-sm font-bold text-[#0C211B]">Session</p>
                 <p className="text-xs text-[#64748B]">Sign out from this device securely.</p>
               </div>
               <Button

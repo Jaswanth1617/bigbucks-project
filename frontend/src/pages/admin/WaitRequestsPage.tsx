@@ -55,13 +55,13 @@ export function WaitRequestsPage() {
         </Button>
       }
     >
-      <div className="mb-4 inline-flex flex-wrap rounded-xl border border-[#ECE8F6] bg-white p-1">
+      <div className="mb-4 inline-flex flex-wrap rounded-xl border border-[#DCE6E1] bg-white p-1">
         {(['ALL', 'PENDING', 'ACCEPTED', 'DECLINED', 'EXPIRED'] as const).map((st) => (
           <button
             key={st}
             onClick={() => setFilter(st)}
             className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
-              filter === st ? 'bg-[#7C3AED] text-white' : 'text-[#475569] hover:bg-[#FAFAFE]'
+              filter === st ? 'bg-[#0D3B2E] text-white' : 'text-[#475569] hover:bg-[#F4F7F5]'
             }`}
           >
             {st}
@@ -72,7 +72,7 @@ export function WaitRequestsPage() {
       <Card padded={false} className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#F0ECF8] bg-[#FCFBFF] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+            <thead className="border-b border-[#E5ECE8] bg-[#F8FBFA] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">Student</th>
                 <th className="px-4 py-3">Bus</th>
@@ -82,7 +82,7 @@ export function WaitRequestsPage() {
                 <th className="px-4 py-3">Submitted</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F4F0FA]">
+            <tbody className="divide-y divide-[#ECF2EF]">
               {rows.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="px-4 py-8 text-center text-[#64748B]">
@@ -91,17 +91,17 @@ export function WaitRequestsPage() {
                 </tr>
               ) : (
                 rows.map((r) => (
-                  <tr key={r.id} className="hover:bg-[#FCFBFF]">
+                  <tr key={r.id} className="hover:bg-[#F8FBFA]">
                     <td className="px-4 py-3">
-                      <p className="font-bold text-[#1E1B4B]">{r.student.studentName}</p>
+                      <p className="font-bold text-[#0C211B]">{r.student.studentName}</p>
                       <p className="font-mono text-[10px] text-[#64748B]">{r.student.registrationNumber}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-bold text-[#4C1D95]">{r.bus.busNumber}</p>
+                      <p className="font-bold text-[#0D3B2E]">{r.bus.busNumber}</p>
                       <p className="text-[10px] text-[#64748B]">{r.bus.busName}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-[#1E1B4B]">{r.stop.stopName}</p>
+                      <p className="font-medium text-[#0C211B]">{r.stop.stopName}</p>
                       <p className="text-[10px] text-[#64748B]">{r.stop.route.routeCode}</p>
                     </td>
                     <td className="px-4 py-3 text-[#475569]">

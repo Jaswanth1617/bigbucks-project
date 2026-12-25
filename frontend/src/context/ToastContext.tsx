@@ -43,14 +43,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           >
             {t.kind === 'success' && <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />}
             {t.kind === 'error' && <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />}
-            {t.kind === 'info' && <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#7C3AED]" />}
+            {t.kind === 'info' && <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#0D3B2E]" />}
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-[#1E1B4B]">{t.title}</p>
+              <p className="text-sm font-semibold text-[#0C211B]">{t.title}</p>
               {t.message && <p className="mt-0.5 text-xs text-[#64748B]">{t.message}</p>}
             </div>
             <button
               onClick={() => dismiss(t.id)}
-              className="rounded-md p-1 text-[#64748B] hover:bg-[#F3EEFF] hover:text-[#4C1D95]"
+              className="rounded-md p-1 text-[#64748B] hover:bg-[#E0F5EC] hover:text-[#0D3B2E]"
               aria-label="Dismiss notification"
             >
               <X className="h-4 w-4" />

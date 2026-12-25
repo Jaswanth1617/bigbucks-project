@@ -153,10 +153,10 @@ export function UserManagementPage() {
       }
     >
       {tempPwBanner && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DDD6FE] bg-[#F3EEFF] px-4 py-3 text-xs text-[#4C1D95]">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#BCE5D3] bg-[#E0F5EC] px-4 py-3 text-xs text-[#0D3B2E]">
           <div>
             Temporary password for <strong>{tempPwBanner.label}</strong>:{' '}
-            <code className="ml-1 rounded bg-white px-2 py-0.5 font-mono font-bold text-[#7C3AED]">
+            <code className="ml-1 rounded bg-white px-2 py-0.5 font-mono font-bold text-[#0D3B2E]">
               {tempPwBanner.password}
             </code>
           </div>
@@ -181,7 +181,7 @@ export function UserManagementPage() {
 
       {/* Tabs + Search */}
       <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="inline-flex rounded-xl border border-[#ECE8F6] bg-white p-1">
+        <div className="inline-flex rounded-xl border border-[#DCE6E1] bg-white p-1">
           {(['students', 'teachers', 'drivers'] as Tab[]).map((t) => (
             <button
               key={t}
@@ -190,7 +190,7 @@ export function UserManagementPage() {
                 setTempPwBanner(null);
               }}
               className={`cursor-pointer rounded-lg px-4 py-1.5 text-xs font-bold capitalize transition-colors ${
-                tab === t ? 'bg-[#7C3AED] text-white' : 'text-[#475569] hover:bg-[#FAFAFE]'
+                tab === t ? 'bg-[#0D3B2E] text-white' : 'text-[#475569] hover:bg-[#F4F7F5]'
               }`}
             >
               {t}
@@ -205,7 +205,7 @@ export function UserManagementPage() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={`Search ${tab}…`}
-            className="w-full rounded-xl border border-[#E4DDF4] bg-white py-2 pl-9 pr-3 text-sm text-[#1E1B4B] focus:border-[#7C3AED] focus:outline-none"
+            className="w-full rounded-xl border border-[#D1DFD8] bg-white py-2 pl-9 pr-3 text-sm text-[#0C211B] focus:border-[#0D3B2E] focus:outline-none"
           />
         </div>
       </div>
@@ -213,7 +213,7 @@ export function UserManagementPage() {
       <Card padded={false} className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#F0ECF8] bg-[#FCFBFF] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+            <thead className="border-b border-[#E5ECE8] bg-[#F8FBFA] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">{tab === 'students' ? 'Reg No' : tab === 'teachers' ? 'Teacher ID' : 'Assigned Bus'}</th>
                 <th className="px-4 py-3">Name</th>
@@ -222,10 +222,10 @@ export function UserManagementPage() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F4F0FA]">
+            <tbody className="divide-y divide-[#ECF2EF]">
               {rows.map((r) => (
-                <tr key={r.id} className="hover:bg-[#FCFBFF]">
-                  <td className="px-4 py-3 font-mono font-semibold text-[#4C1D95]">
+                <tr key={r.id} className="hover:bg-[#F8FBFA]">
+                  <td className="px-4 py-3 font-mono font-semibold text-[#0D3B2E]">
                     {tab === 'students'
                       ? r.registrationNumber
                       : tab === 'teachers'
@@ -235,7 +235,7 @@ export function UserManagementPage() {
                           : 'Unassigned'}
                   </td>
                   <td className="px-4 py-3">
-                    <p className="font-bold text-[#1E1B4B]">{r.studentName || r.teacherName || r.driverName}</p>
+                    <p className="font-bold text-[#0C211B]">{r.studentName || r.teacherName || r.driverName}</p>
                     <p className="text-[10px] text-[#64748B]">{r.user?.email || '—'}</p>
                   </td>
                   <td className="px-4 py-3 text-[#475569]">
@@ -251,10 +251,10 @@ export function UserManagementPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1">
-                      <button onClick={() => openEdit(r)} className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-[#F3EEFF] hover:text-[#7C3AED]" title="Edit">
+                      <button onClick={() => openEdit(r)} className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-[#E0F5EC] hover:text-[#0D3B2E]" title="Edit">
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
-                      <button onClick={() => resetPassword(r)} className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-[#F3EEFF] hover:text-[#7C3AED]" title="Reset password">
+                      <button onClick={() => resetPassword(r)} className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-[#E0F5EC] hover:text-[#0D3B2E]" title="Reset password">
                         <KeyRound className="h-3.5 w-3.5" />
                       </button>
                       <button onClick={() => toggleActive(r)} className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-amber-50 hover:text-amber-700" title="Enable/Disable">

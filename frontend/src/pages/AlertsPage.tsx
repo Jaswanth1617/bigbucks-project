@@ -74,10 +74,10 @@ export function AlertsPage() {
   });
 
   const iconForType = (type: string) => {
-    if (type === 'WAIT_REQUEST' || type === 'WAIT_RESPONSE') return <Clock className="h-4 w-4 text-[#7C3AED]" />;
+    if (type === 'WAIT_REQUEST' || type === 'WAIT_RESPONSE') return <Clock className="h-4 w-4 text-[#0D3B2E]" />;
     if (type === 'TRIP_STATUS') return <Radio className="h-4 w-4 text-emerald-600" />;
     if (type === 'PASSWORD_RESET') return <AlertTriangle className="h-4 w-4 text-amber-600" />;
-    return <Info className="h-4 w-4 text-[#4C1D95]" />;
+    return <Info className="h-4 w-4 text-[#0D3B2E]" />;
   };
 
   return (
@@ -112,8 +112,8 @@ export function AlertsPage() {
             onClick={() => setFilter(key)}
             className={`shrink-0 cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all ${
               filter === key
-                ? 'border-[#7C3AED] bg-[#7C3AED] text-white shadow-sm shadow-[#7C3AED]/25'
-                : 'border-[#E6E1F5] bg-white text-[#475569] hover:border-[#C4B5FD] hover:bg-[#F3EEFF]'
+                ? 'border-[#0D3B2E] bg-[#0D3B2E] text-white shadow-sm shadow-[#0D3B2E]/25'
+                : 'border-[#D6E4DD] bg-white text-[#475569] hover:border-[#8ED1B4] hover:bg-[#E0F5EC]'
             }`}
           >
             {label}
@@ -141,8 +141,8 @@ export function AlertsPage() {
           {filtered.map((n) => (
             <Card
               key={n.id}
-              className={`cursor-pointer transition-all hover:border-[#C4B5FD] ${
-                n.isRead ? 'bg-white' : 'border-[#DDD6FE] bg-[#F8F5FF]'
+              className={`cursor-pointer transition-all hover:border-[#8ED1B4] ${
+                n.isRead ? 'bg-white' : 'border-[#BCE5D3] bg-[#F2FAF6]'
               }`}
               padded={false}
             >
@@ -151,13 +151,13 @@ export function AlertsPage() {
                 onClick={() => !n.isRead && void markRead(n.id)}
                 className="flex w-full cursor-pointer items-start gap-3 p-4 text-left"
               >
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F3EEFF]">
+                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E0F5EC]">
                   {iconForType(n.type)}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-bold text-[#1E1B4B]">{n.title}</p>
+                      <p className="text-sm font-bold text-[#0C211B]">{n.title}</p>
                       {!n.isRead && <Badge tone="blue">New</Badge>}
                     </div>
                     <span className="text-[11px] font-medium text-[#64748B]">

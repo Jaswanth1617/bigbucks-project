@@ -88,7 +88,7 @@ export function GoogleMapView(props: TransitMapProps & { apiKey: string }) {
       const marker = new g.Marker({
         position: { lat: stop.lat, lng: stop.lng },
         map,
-        label: { text: String(stop.sequenceOrder), color: stop.isSelected ? '#FFFFFF' : '#4C1D95', fontSize: '11px', fontWeight: '700' },
+        label: { text: String(stop.sequenceOrder), color: stop.isSelected ? '#FFFFFF' : '#0D3B2E', fontSize: '11px', fontWeight: '700' },
         title: stop.stopName,
       });
       marker.addListener('click', () => onStopClick?.(stop));
@@ -146,9 +146,9 @@ export function GoogleMapView(props: TransitMapProps & { apiKey: string }) {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#ECE8F6] bg-[#F3EEFF]">
+    <div className="relative overflow-hidden rounded-2xl border border-[#DCE6E1] bg-[#E0F5EC]">
       <div ref={containerRef} className={`w-full ${heightClass}`} />
-      <div className="pointer-events-none absolute right-3 top-3 z-10 rounded-full border border-[#ECE8F6] bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-[#4C1D95] shadow-sm">
+      <div className="pointer-events-none absolute right-3 top-3 z-10 rounded-full border border-[#DCE6E1] bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-[#0D3B2E] shadow-sm">
         Google Maps
       </div>
     </div>

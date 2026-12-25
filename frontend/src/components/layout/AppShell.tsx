@@ -109,7 +109,7 @@ export function AppShell({
   };
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#FAFAFE] text-[#1E1B4B]">
+    <div className="flex min-h-[100dvh] flex-col bg-[#F4F7F5] text-[#0C211B]">
       {/* Minimal Frosted Top Navbar (Location, Alerts & Profile moved into floating bottom pill dock) */}
       <header className="glass-bar sticky top-0 z-40 border-b">
         <div className="mx-auto flex h-[60px] w-full max-w-[1680px] items-center justify-between gap-2 px-3 sm:h-[68px] sm:gap-3 sm:px-5 lg:px-8">
@@ -117,7 +117,7 @@ export function AppShell({
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               onClick={() => setDrawerOpen(true)}
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[#4C1D95] transition-colors hover:bg-[#F3EEFF]"
+              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[#0D3B2E] transition-colors hover:bg-[#E0F5EC]"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
@@ -127,15 +127,15 @@ export function AppShell({
               onClick={() => navigate(homePath)}
               className="flex min-w-0 cursor-pointer items-center gap-2.5 text-left"
             >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] text-white shadow-[0_6px_16px_-4px_rgba(124,58,237,0.5)] sm:h-10 sm:w-10">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#145342] to-[#092B21] text-white shadow-[0_6px_16px_-4px_rgba(13,59,46,0.5)] sm:h-10 sm:w-10">
                 <Bus className="h-5 w-5" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="truncate text-[16px] font-extrabold leading-none tracking-tight text-[#1E1B4B] sm:text-[17px]">
+                  <span className="truncate text-[16px] font-extrabold leading-none tracking-tight text-[#0C211B] sm:text-[17px]">
                     campusride
                   </span>
-                  <span className="hidden rounded-md bg-[#F3EEFF] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#7C3AED] ring-1 ring-[#DDD6FE] sm:inline-block">
+                  <span className="hidden rounded-md bg-[#E0F5EC] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#0D3B2E] ring-1 ring-[#BCE5D3] sm:inline-block">
                     Smart
                   </span>
                 </div>
@@ -149,8 +149,8 @@ export function AppShell({
           {/* Right: Contextual Actions + Subtle Live Role Chip */}
           <div className="flex items-center gap-2">
             {actions}
-            <div className="hidden items-center gap-1.5 rounded-full border border-[#E6E1F5] bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#4C1D95] sm:flex">
-              <Sparkles className="h-3.5 w-3.5 text-[#7C3AED]" />
+            <div className="hidden items-center gap-1.5 rounded-full border border-[#D6E4DD] bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#0D3B2E] sm:flex">
+              <Sparkles className="h-3.5 w-3.5 text-[#0D3B2E]" />
               <span>{user.role === 'ADMIN' ? 'Admin' : user.role === 'DRIVER' ? 'Driver' : user.role === 'TEACHER' ? 'Faculty' : 'Student'}</span>
               <span
                 className={`ml-0.5 h-2 w-2 rounded-full ${connected ? 'bg-emerald-500' : 'bg-amber-400'}`}
@@ -165,25 +165,25 @@ export function AppShell({
       {drawerOpen && (
         <div className="fixed inset-0 z-[1200] flex">
           <div
-            className="fixed inset-0 bg-[#1E1038]/35 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#061B15]/35 backdrop-blur-[2px]"
             onClick={() => setDrawerOpen(false)}
           />
-          <aside className="relative z-10 flex w-72 max-w-[84vw] flex-col border-r border-[#ECE8F6] bg-white/95 shadow-2xl backdrop-blur-xl">
-            <div className="flex h-[68px] items-center justify-between border-b border-[#F0ECF8] px-5">
+          <aside className="relative z-10 flex w-72 max-w-[84vw] flex-col border-r border-[#DCE6E1] bg-white/95 shadow-2xl backdrop-blur-xl">
+            <div className="flex h-[68px] items-center justify-between border-b border-[#E5ECE8] px-5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] text-white">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#145342] to-[#092B21] text-white">
                   <Bus className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-extrabold leading-none text-[#1E1B4B]">campusride</p>
-                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#7C3AED]">
+                  <p className="text-sm font-extrabold leading-none text-[#0C211B]">campusride</p>
+                  <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#0D3B2E]">
                     {user.role} Portal
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setDrawerOpen(false)}
-                className="cursor-pointer rounded-xl p-1.5 text-[#64748B] hover:bg-[#F3EEFF] hover:text-[#4C1D95]"
+                className="cursor-pointer rounded-xl p-1.5 text-[#64748B] hover:bg-[#E0F5EC] hover:text-[#0D3B2E]"
                 aria-label="Close menu"
               >
                 <X className="h-5 w-5" />
@@ -200,8 +200,8 @@ export function AppShell({
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition-all ${
                       isActive
-                        ? 'bg-[#F3EEFF] font-bold text-[#7C3AED] ring-1 ring-[#DDD6FE]'
-                        : 'text-[#475569] hover:bg-[#FAFAFE] hover:text-[#4C1D95]'
+                        ? 'bg-[#E0F5EC] font-bold text-[#0D3B2E] ring-1 ring-[#BCE5D3]'
+                        : 'text-[#475569] hover:bg-[#F4F7F5] hover:text-[#0D3B2E]'
                     }`
                   }
                 >
@@ -211,13 +211,13 @@ export function AppShell({
               ))}
             </nav>
 
-            <div className="border-t border-[#F0ECF8] p-4">
-              <div className="mb-3 flex items-center gap-2.5 rounded-2xl bg-[#FCFBFF] p-2.5 ring-1 ring-[#ECE8F6]">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#4C1D95] text-xs font-bold text-white">
+            <div className="border-t border-[#E5ECE8] p-4">
+              <div className="mb-3 flex items-center gap-2.5 rounded-2xl bg-[#F8FBFA] p-2.5 ring-1 ring-[#DCE6E1]">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0D3B2E] text-xs font-bold text-white">
                   {initials}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-bold text-[#1E1B4B]">{user.displayName}</p>
+                  <p className="truncate text-xs font-bold text-[#0C211B]">{user.displayName}</p>
                   <p className="truncate text-[10px] font-medium text-[#64748B]">
                     {user.role === 'STUDENT'
                       ? String(user.profile.registrationNumber ?? 'Student')
@@ -231,7 +231,7 @@ export function AppShell({
               </div>
               <button
                 onClick={handleLogout}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#ECE8F6] bg-white px-3 py-2 text-xs font-semibold text-[#475569] transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#DCE6E1] bg-white px-3 py-2 text-xs font-semibold text-[#475569] transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 Sign out
@@ -245,7 +245,7 @@ export function AppShell({
       <main className="safe-main-pad mx-auto w-full max-w-[1680px] flex-1 px-3 pt-3 sm:px-5 sm:pt-5 lg:px-8">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-2 sm:mb-4">
           <div className="min-w-0">
-            <h1 className="truncate text-lg font-extrabold tracking-tight text-[#1E1B4B] sm:text-xl lg:text-2xl">
+            <h1 className="truncate text-lg font-extrabold tracking-tight text-[#0C211B] sm:text-xl lg:text-2xl">
               {title}
             </h1>
             {subtitle && (
@@ -265,7 +265,7 @@ export function AppShell({
             end
             className={({ isActive }) =>
               `group flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1 transition-all sm:px-3.5 ${
-                isActive ? 'text-[#7C3AED]' : 'text-[#64748B] hover:text-[#4C1D95]'
+                isActive ? 'text-[#0D3B2E]' : 'text-[#64748B] hover:text-[#0D3B2E]'
               }`
             }
           >
@@ -274,8 +274,8 @@ export function AppShell({
                 <span
                   className={`flex h-9 w-9 items-center justify-center rounded-full transition-all sm:h-10 sm:w-10 ${
                     isActive
-                      ? 'bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] text-white shadow-[0_6px_16px_-2px_rgba(124,58,237,0.45)]'
-                      : 'bg-[#F7F5FC] text-[#64748B] group-hover:bg-[#F3EEFF] group-hover:text-[#7C3AED]'
+                      ? 'bg-gradient-to-br from-[#145342] to-[#092B21] text-white shadow-[0_6px_16px_-2px_rgba(13,59,46,0.45)]'
+                      : 'bg-[#F0F5F2] text-[#64748B] group-hover:bg-[#E0F5EC] group-hover:text-[#0D3B2E]'
                   }`}
                 >
                   <MapPin className="h-[18px] w-[18px]" />
@@ -292,9 +292,9 @@ export function AppShell({
             type="button"
             onClick={handleDockLocation}
             title={centerPillText ? `Current stop: ${centerPillText}` : 'Detect current location'}
-            className="group flex shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1 text-[#64748B] transition-all hover:text-[#4C1D95] sm:px-3.5"
+            className="group flex shrink-0 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1 text-[#64748B] transition-all hover:text-[#0D3B2E] sm:px-3.5"
           >
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#F7F5FC] text-[#64748B] transition-all group-hover:bg-emerald-50 group-hover:text-emerald-600 sm:h-10 sm:w-10">
+            <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#F0F5F2] text-[#64748B] transition-all group-hover:bg-emerald-50 group-hover:text-emerald-600 sm:h-10 sm:w-10">
               <LocateFixed className="h-[18px] w-[18px]" />
               <span className="absolute right-0.5 top-0.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white" />
             </span>
@@ -308,7 +308,7 @@ export function AppShell({
             to="/alerts"
             className={({ isActive }) =>
               `group flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1 transition-all sm:px-3.5 ${
-                isActive ? 'text-[#7C3AED]' : 'text-[#64748B] hover:text-[#4C1D95]'
+                isActive ? 'text-[#0D3B2E]' : 'text-[#64748B] hover:text-[#0D3B2E]'
               }`
             }
           >
@@ -317,15 +317,15 @@ export function AppShell({
                 <span
                   className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-all sm:h-10 sm:w-10 ${
                     isActive
-                      ? 'bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] text-white shadow-[0_6px_16px_-2px_rgba(124,58,237,0.45)]'
-                      : 'bg-[#F7F5FC] text-[#64748B] group-hover:bg-[#F3EEFF] group-hover:text-[#7C3AED]'
+                      ? 'bg-gradient-to-br from-[#145342] to-[#092B21] text-white shadow-[0_6px_16px_-2px_rgba(13,59,46,0.45)]'
+                      : 'bg-[#F0F5F2] text-[#64748B] group-hover:bg-[#E0F5EC] group-hover:text-[#0D3B2E]'
                   }`}
                 >
                   <Bell className="h-[18px] w-[18px]" />
                   {!isActive && (
                     <span
                       className={`absolute right-0.5 top-0.5 h-2 w-2 rounded-full ring-2 ring-white ${
-                        connected ? 'bg-[#7C3AED]' : 'bg-amber-400'
+                        connected ? 'bg-[#0D3B2E]' : 'bg-amber-400'
                       }`}
                     />
                   )}
@@ -342,7 +342,7 @@ export function AppShell({
             to="/profile"
             className={({ isActive }) =>
               `group flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1 transition-all sm:px-3.5 ${
-                isActive ? 'text-[#7C3AED]' : 'text-[#64748B] hover:text-[#4C1D95]'
+                isActive ? 'text-[#0D3B2E]' : 'text-[#64748B] hover:text-[#0D3B2E]'
               }`
             }
           >
@@ -351,8 +351,8 @@ export function AppShell({
                 <span
                   className={`flex h-9 w-9 items-center justify-center rounded-full transition-all sm:h-10 sm:w-10 ${
                     isActive
-                      ? 'bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] text-white shadow-[0_6px_16px_-2px_rgba(124,58,237,0.45)]'
-                      : 'bg-[#F7F5FC] text-[#64748B] group-hover:bg-[#F3EEFF] group-hover:text-[#7C3AED]'
+                      ? 'bg-gradient-to-br from-[#145342] to-[#092B21] text-white shadow-[0_6px_16px_-2px_rgba(13,59,46,0.45)]'
+                      : 'bg-[#F0F5F2] text-[#64748B] group-hover:bg-[#E0F5EC] group-hover:text-[#0D3B2E]'
                   }`}
                 >
                   <User className="h-[18px] w-[18px]" />

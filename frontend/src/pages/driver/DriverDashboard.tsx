@@ -404,17 +404,17 @@ export function DriverDashboard() {
           {pendingRequests.map((req) => (
             <div
               key={req.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-[#7C3AED] bg-[#F3EEFF] p-4 shadow-md sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-[#0D3B2E] bg-[#E0F5EC] p-4 shadow-md sm:flex-row sm:items-center"
             >
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7C3AED] text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0D3B2E] text-white">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#7C3AED]">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#0D3B2E]">
                     Student Arriving in 2 Minutes
                   </p>
-                  <p className="mt-0.5 text-sm font-bold text-[#1E1B4B]">
+                  <p className="mt-0.5 text-sm font-bold text-[#0C211B]">
                     Boarding Point: {req.stopName}
                   </p>
                   <p className="text-xs text-[#475569]">
@@ -533,12 +533,12 @@ export function DriverDashboard() {
             )}
           </div>
           {trip && trip.lastLat !== null && trip.lastLng !== null && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ECE8F6] bg-[#FAFAFE] px-3 py-2">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE6E1] bg-[#F4F7F5] px-3 py-2">
               <div className="min-w-0">
                 <p className="text-[10px] font-semibold uppercase text-[#64748B]">
                   Live Broadcast Location {trip.isSimulated ? '(SIM)' : '(GPS)'}
                 </p>
-                <p className="font-mono text-xs font-bold text-[#4C1D95]">
+                <p className="font-mono text-xs font-bold text-[#0D3B2E]">
                   {trip.lastLat.toFixed(5)}, {trip.lastLng.toFixed(5)}
                 </p>
               </div>
@@ -563,7 +563,7 @@ export function DriverDashboard() {
                   href={`https://www.google.com/maps?q=${trip.lastLat},${trip.lastLng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E4DDF4] bg-white px-2.5 text-xs font-semibold text-[#7C3AED] hover:bg-[#F3EEFF]"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#D1DFD8] bg-white px-2.5 text-xs font-semibold text-[#0D3B2E] hover:bg-[#E0F5EC]"
                 >
                   Maps <ExternalLink className="h-3 w-3" />
                 </a>
@@ -580,9 +580,9 @@ export function DriverDashboard() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-7">
           <Card className="p-4">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B]">
-              <Radio className="h-3.5 w-3.5 text-[#7C3AED]" /> GPS Status
+              <Radio className="h-3.5 w-3.5 text-[#0D3B2E]" /> GPS Status
             </div>
-            <p className="mt-1.5 text-sm font-bold text-[#1E1B4B]">
+            <p className="mt-1.5 text-sm font-bold text-[#0C211B]">
               {trip?.isSimulated
                 ? 'Simulated'
                 : trackingLive
@@ -600,9 +600,9 @@ export function DriverDashboard() {
 
           <Card className="p-4">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B]">
-              <MapPin className="h-3.5 w-3.5 text-[#7C3AED]" /> Next Stop
+              <MapPin className="h-3.5 w-3.5 text-[#0D3B2E]" /> Next Stop
             </div>
-            <p className="mt-1.5 truncate text-sm font-bold text-[#1E1B4B]">
+            <p className="mt-1.5 truncate text-sm font-bold text-[#0C211B]">
               {trip?.nextStop?.stopName ?? route?.stops[0]?.stopName ?? '—'}
             </p>
             <p className="mt-0.5 text-[10px] text-[#64748B]">
@@ -614,9 +614,9 @@ export function DriverDashboard() {
 
           <Card className="p-4">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B]">
-              <Gauge className="h-3.5 w-3.5 text-[#7C3AED]" /> Speed
+              <Gauge className="h-3.5 w-3.5 text-[#0D3B2E]" /> Speed
             </div>
-            <p className="mt-1.5 text-sm font-bold text-[#1E1B4B]">
+            <p className="mt-1.5 text-sm font-bold text-[#0C211B]">
               {formatSpeedKmh(trip?.lastSpeedMps)}
             </p>
             <p className="mt-0.5 text-[10px] text-[#64748B]">
@@ -626,9 +626,9 @@ export function DriverDashboard() {
 
           <Card className="p-4">
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#64748B]">
-              <Navigation className="h-3.5 w-3.5 text-[#7C3AED]" /> Remaining
+              <Navigation className="h-3.5 w-3.5 text-[#0D3B2E]" /> Remaining
             </div>
-            <p className="mt-1.5 text-sm font-bold text-[#1E1B4B]">
+            <p className="mt-1.5 text-sm font-bold text-[#0C211B]">
               {trip?.stopsRemaining ?? route?.stops.length ?? 0} stops
             </p>
             <p className="mt-0.5 text-[10px] text-[#64748B]">
@@ -688,7 +688,7 @@ export function DriverDashboard() {
         </div>
 
         <Card className="lg:col-span-4">
-          <h3 className="mb-3 text-sm font-bold text-[#1E1B4B]">Assigned Route Stops</h3>
+          <h3 className="mb-3 text-sm font-bold text-[#0C211B]">Assigned Route Stops</h3>
           {route && route.stops.length > 0 ? (
             <ol className="space-y-2.5">
               {route.stops.map((s) => {
@@ -699,25 +699,25 @@ export function DriverDashboard() {
                     key={s.id}
                     className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 ${
                       isNext
-                        ? 'border-[#7C3AED] bg-[#F3EEFF]'
+                        ? 'border-[#0D3B2E] bg-[#E0F5EC]'
                         : passed
-                          ? 'border-[#F0ECF8] bg-[#FCFBFF] opacity-65'
-                          : 'border-[#F0ECF8] bg-white'
+                          ? 'border-[#E5ECE8] bg-[#F8FBFA] opacity-65'
+                          : 'border-[#E5ECE8] bg-white'
                     }`}
                   >
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
                         isNext
-                          ? 'bg-[#7C3AED] text-white'
+                          ? 'bg-[#0D3B2E] text-white'
                           : passed
                             ? 'bg-slate-400 text-white'
-                            : 'bg-[#F3EEFF] text-[#4C1D95]'
+                            : 'bg-[#E0F5EC] text-[#0D3B2E]'
                       }`}
                     >
                       {s.sequenceOrder}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-bold text-[#1E1B4B]">{s.stopName}</p>
+                      <p className="truncate text-xs font-bold text-[#0C211B]">{s.stopName}</p>
                       <p className="truncate text-[10px] text-[#64748B]">
                         {s.landmark || `${s.latitude.toFixed(4)}, ${s.longitude.toFixed(4)}`}
                       </p>

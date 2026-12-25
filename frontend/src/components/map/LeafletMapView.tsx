@@ -19,7 +19,7 @@ function busStatusStyle(status: string | undefined, color: string | undefined) {
   switch (status) {
     case 'FIRST':
       return {
-        bg: '#7C3AED',
+        bg: '#0D3B2E',
         border: '#FFFFFF',
         text: '#FFFFFF',
         dot: '#34D399',
@@ -30,8 +30,8 @@ function busStatusStyle(status: string | undefined, color: string | undefined) {
     case 'APPROACHING':
       return {
         bg: '#FFFFFF',
-        border: '#DDD6FE',
-        text: '#1E1B4B',
+        border: '#BCE5D3',
+        text: '#0C211B',
         dot: '#10B981',
         pulse: false,
         opacity: 1,
@@ -71,9 +71,9 @@ function busStatusStyle(status: string | undefined, color: string | undefined) {
     default:
       return {
         bg: '#FFFFFF',
-        border: '#DDD6FE',
-        text: '#1E1B4B',
-        dot: color || '#7C3AED',
+        border: '#BCE5D3',
+        text: '#0C211B',
+        dot: color || '#0D3B2E',
         pulse: false,
         opacity: 0.95,
         badge: '',
@@ -187,16 +187,16 @@ export function LeafletMapView({
       const isCollegeDest = stop.stopName.toLowerCase().includes("st. joseph");
       const size = stop.isSelected ? 30 : isCollegeDest ? 28 : stop.isNext ? 26 : 22;
       const bg = stop.isSelected
-        ? '#7C3AED'
+        ? '#0D3B2E'
         : isCollegeDest
           ? '#10B981'
           : stop.isNext
-            ? '#4C1D95'
+            ? '#0D3B2E'
             : stop.isPassed
               ? '#94A3B8'
               : '#FFFFFF';
-      const border = stop.isSelected || isCollegeDest ? '#FFFFFF' : stop.routeColor || '#7C3AED';
-      const text = stop.isSelected || isCollegeDest || stop.isNext || stop.isPassed ? '#FFFFFF' : '#4C1D95';
+      const border = stop.isSelected || isCollegeDest ? '#FFFFFF' : stop.routeColor || '#0D3B2E';
+      const text = stop.isSelected || isCollegeDest || stop.isNext || stop.isPassed ? '#FFFFFF' : '#0D3B2E';
 
       const icon = L.divIcon({
         className: '',
@@ -205,7 +205,7 @@ export function LeafletMapView({
           background:${bg};border:2.5px solid ${border};color:${text};
           display:flex;align-items:center;justify-content:center;
           font-size:10px;font-weight:700;
-          box-shadow:0 3px 10px rgba(109,40,217,0.22);
+          box-shadow:0 3px 10px rgba(13,59,46,0.22);
           ${stop.isSelected ? 'transform:scale(1.12);' : ''}
         ">${stop.sequenceOrder}</div>`,
         iconSize: [size, size],
@@ -215,9 +215,9 @@ export function LeafletMapView({
       const marker = L.marker([stop.lat, stop.lng], { icon }).addTo(layers.stops);
       marker.bindPopup(`
         <div style="min-width:150px">
-          <div style="font-weight:700;color:#1E1B4B;font-size:13px">${stop.sequenceOrder}. ${escapeHtml(stop.stopName)}</div>
+          <div style="font-weight:700;color:#0C211B;font-size:13px">${stop.sequenceOrder}. ${escapeHtml(stop.stopName)}</div>
           ${stop.landmark ? `<div style="color:#64748B;font-size:11px;margin-top:2px">${escapeHtml(stop.landmark)}</div>` : ''}
-          ${stop.routeCode ? `<div style="margin-top:4px;font-size:10px;font-weight:600;color:#7C3AED">${escapeHtml(stop.routeCode)}</div>` : ''}
+          ${stop.routeCode ? `<div style="margin-top:4px;font-size:10px;font-weight:600;color:#0D3B2E">${escapeHtml(stop.routeCode)}</div>` : ''}
         </div>
       `);
       marker.on('click', () => onStopClickRef.current?.(stop));
@@ -246,14 +246,14 @@ export function LeafletMapView({
             background:${st.bg};color:${st.text};border:2px solid ${st.border};
             border-radius:9999px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px;
             font-size:11px;font-weight:700;white-space:nowrap;
-            box-shadow:0 6px 18px rgba(76,29,149,0.22);
+            box-shadow:0 6px 18px rgba(13,59,46,0.22);
           ">
             <span style="width:7px;height:7px;border-radius:9999px;background:${st.dot};flex-shrink:0;"></span>
             <span>${escapeHtml(bus.busNumber)}</span>
             ${bus.etaLabel ? `<span style="font-size:10px;font-weight:600;opacity:${bus.status === 'FIRST' ? '0.92' : '0.72'}">· ${escapeHtml(bus.etaLabel.replace(' away', ''))}</span>` : ''}
             ${bus.isSimulated ? `<span style="font-size:8px;background:rgba(245,158,11,0.22);color:${bus.status === 'FIRST' ? '#FEF3C7' : '#92400E'};padding:1px 4px;border-radius:4px;font-weight:800;">SIM</span>` : ''}
           </div>
-          ${st.badge ? `<div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#1E1B4B;color:#FFF;font-size:8px;font-weight:800;padding:1px 6px;border-radius:999px;letter-spacing:0.04em;white-space:nowrap;">${st.badge}</div>` : ''}
+          ${st.badge ? `<div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#0C211B;color:#FFF;font-size:8px;font-weight:800;padding:1px 6px;border-radius:999px;letter-spacing:0.04em;white-space:nowrap;">${st.badge}</div>` : ''}
         </div>`,
         iconSize: [0, 0],
         iconAnchor: [0, 0],
@@ -267,17 +267,17 @@ export function LeafletMapView({
       marker.bindPopup(`
         <div style="min-width:190px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <strong style="color:#1E1B4B;font-size:13px">${escapeHtml(bus.busNumber)} · ${escapeHtml(bus.busName)}</strong>
+            <strong style="color:#0C211B;font-size:13px">${escapeHtml(bus.busNumber)} · ${escapeHtml(bus.busName)}</strong>
             ${bus.isSimulated ? '<span style="background:#FEF3C7;color:#92400E;font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px;">SIMULATED</span>' : '<span style="background:#DCFCE7;color:#166534;font-size:9px;font-weight:700;padding:1px 6px;border-radius:99px;">LIVE GPS</span>'}
           </div>
-          ${bus.etaLabel ? `<div style="margin-top:4px;font-weight:700;color:#7C3AED;font-size:12px">${escapeHtml(bus.etaLabel)}</div>` : ''}
+          ${bus.etaLabel ? `<div style="margin-top:4px;font-weight:700;color:#0D3B2E;font-size:12px">${escapeHtml(bus.etaLabel)}</div>` : ''}
           <div style="margin-top:4px;color:#64748B;font-size:11px;line-height:1.5">
-            ${bus.nextStopName ? `Next: <strong style="color:#1E1B4B">${escapeHtml(bus.nextStopName)}</strong><br/>` : ''}
+            ${bus.nextStopName ? `Next: <strong style="color:#0C211B">${escapeHtml(bus.nextStopName)}</strong><br/>` : ''}
             Speed: ${formatSpeedKmh(bus.speedMps)}<br/>
-            Coords: <span style="font-family:monospace;color:#1E1B4B">${bus.lat.toFixed(5)}, ${bus.lng.toFixed(5)}</span><br/>
+            Coords: <span style="font-family:monospace;color:#0C211B">${bus.lat.toFixed(5)}, ${bus.lng.toFixed(5)}</span><br/>
             Updated: ${formatRelativeTime(bus.lastLocationAt)}
           </div>
-          <a href="https://www.google.com/maps?q=${encodeURIComponent(String(bus.lat))},${encodeURIComponent(String(bus.lng))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#7C3AED;text-decoration:none;">Open live location in Google Maps ↗</a>
+          <a href="https://www.google.com/maps?q=${encodeURIComponent(String(bus.lat))},${encodeURIComponent(String(bus.lng))}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#0D3B2E;text-decoration:none;">Open live location in Google Maps ↗</a>
         </div>
       `);
       marker.on('click', () => onBusClickRef.current?.(bus));
@@ -321,7 +321,7 @@ export function LeafletMapView({
           `<div style="min-width:150px">
             <div style="display:flex;align-items:center;gap:6px;">
               <span style="width:8px;height:8px;border-radius:9999px;background:#10B981;display:inline-block;"></span>
-              <strong style="font-size:12px;color:#1E1B4B">Your Current Location</strong>
+              <strong style="font-size:12px;color:#0C211B">Your Current Location</strong>
             </div>
             <div style="margin-top:4px;font-family:monospace;font-size:11px;color:#475569">${userLocation.lat.toFixed(5)}, ${userLocation.lng.toFixed(5)}</div>
             ${userLocation.accuracyMeters ? `<div style="margin-top:2px;font-size:10px;color:#64748B">Accuracy: ±${Math.round(userLocation.accuracyMeters)} m</div>` : ''}
@@ -341,9 +341,9 @@ export function LeafletMapView({
   }, [focusPoint?.lat, focusPoint?.lng, focusPoint?.zoom]);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-[20px] border border-[#E6E1F5] bg-[#F3EEFF] shadow-[0_10px_34px_-14px_rgba(109,40,217,0.18)] sm:rounded-[24px]">
+    <div className="relative w-full overflow-hidden rounded-[20px] border border-[#D6E4DD] bg-[#E0F5EC] shadow-[0_10px_34px_-14px_rgba(13,59,46,0.18)] sm:rounded-[24px]">
       <div ref={containerRef} className={`w-full min-h-[240px] ${heightClass}`} />
-      <div className="glass-pill pointer-events-none absolute left-2.5 top-2.5 z-[400] flex max-w-[58%] items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold text-[#1E1B4B] sm:left-3.5 sm:top-3.5 sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+      <div className="glass-pill pointer-events-none absolute left-2.5 top-2.5 z-[400] flex max-w-[58%] items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold text-[#0C211B] sm:left-3.5 sm:top-3.5 sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-[11px]">
         <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
         <span className="truncate">
           {stops.find((s) => s.isSelected)
@@ -351,8 +351,8 @@ export function LeafletMapView({
             : 'GPS: Live Map'}
         </span>
       </div>
-      <div className="glass-pill pointer-events-none absolute right-2.5 top-2.5 z-[400] flex items-center gap-1.5 rounded-full px-2 py-1 text-[9px] font-semibold text-[#4C1D95] sm:right-3.5 sm:top-3.5 sm:px-2.5 sm:text-[10px]">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#7C3AED]" />
+      <div className="glass-pill pointer-events-none absolute right-2.5 top-2.5 z-[400] flex items-center gap-1.5 rounded-full px-2 py-1 text-[9px] font-semibold text-[#0D3B2E] sm:right-3.5 sm:top-3.5 sm:px-2.5 sm:text-[10px]">
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0D3B2E]" />
         <span className="sm:hidden">OSM</span>
         <span className="hidden sm:inline">OpenStreetMap · Dev Fallback</span>
       </div>
@@ -362,7 +362,7 @@ export function LeafletMapView({
             <span className="h-2 w-2 rounded-full bg-[#10B981] ring-2 ring-[#10B981]/30 sm:h-2.5 sm:w-2.5" /> You
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#7C3AED] sm:h-2.5 sm:w-2.5" /> First
+            <span className="h-2 w-2 rounded-full bg-[#0D3B2E] sm:h-2.5 sm:w-2.5" /> First
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-emerald-500 sm:h-2.5 sm:w-2.5" /> Next

@@ -124,13 +124,13 @@ export function StopManagementPage() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search stop name or landmark…"
-              className="w-full rounded-xl border border-[#E4DDF4] bg-white py-2 pl-9 pr-3 text-sm text-[#1E1B4B] focus:border-[#7C3AED] focus:outline-none"
+              className="w-full rounded-xl border border-[#D1DFD8] bg-white py-2 pl-9 pr-3 text-sm text-[#0C211B] focus:border-[#0D3B2E] focus:outline-none"
             />
           </div>
           <select
             value={routeFilter}
             onChange={(e) => setRouteFilter(e.target.value)}
-            className="rounded-xl border border-[#E4DDF4] bg-white px-3 py-2 text-sm text-[#1E1B4B]"
+            className="rounded-xl border border-[#D1DFD8] bg-white px-3 py-2 text-sm text-[#0C211B]"
           >
             <option value="">All routes</option>
             {routes.map((r) => (
@@ -143,7 +143,7 @@ export function StopManagementPage() {
       <Card padded={false} className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#F0ECF8] bg-[#FCFBFF] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+            <thead className="border-b border-[#E5ECE8] bg-[#F8FBFA] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">Seq</th>
                 <th className="px-4 py-3">Stop Name</th>
@@ -152,19 +152,19 @@ export function StopManagementPage() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F4F0FA]">
+            <tbody className="divide-y divide-[#ECF2EF]">
               {stops.map((s) => (
-                <tr key={s.id} className="hover:bg-[#FCFBFF]">
+                <tr key={s.id} className="hover:bg-[#F8FBFA]">
                   <td className="px-4 py-3">
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#F3EEFF] text-[11px] font-bold text-[#7C3AED]">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#E0F5EC] text-[11px] font-bold text-[#0D3B2E]">
                       {s.sequenceOrder}
                     </span>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-3.5 w-3.5 text-[#7C3AED]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#0D3B2E]" />
                       <div>
-                        <p className="font-bold text-[#1E1B4B]">{s.stopName}</p>
+                        <p className="font-bold text-[#0C211B]">{s.stopName}</p>
                         <p className="text-[10px] text-[#64748B]">{s.landmark || '—'}</p>
                       </div>
                     </div>
@@ -177,7 +177,7 @@ export function StopManagementPage() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1.5">
-                      <button onClick={() => openEdit(s)} className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-[#F3EEFF] hover:text-[#7C3AED]">
+                      <button onClick={() => openEdit(s)} className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-[#E0F5EC] hover:text-[#0D3B2E]">
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
                       <button onClick={() => handleDelete(s)} className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-rose-50 hover:text-rose-700">

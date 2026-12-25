@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 type BadgeTone = 'blue' | 'navy' | 'green' | 'amber' | 'red' | 'slate';
 
 const toneMap: Record<BadgeTone, string> = {
-  blue: 'bg-[#F3EEFF] text-[#7C3AED] border-[#DDD6FE]',
-  navy: 'bg-[#4C1D95] text-white border-[#4C1D95]',
+  blue: 'bg-[#E0F5EC] text-[#0D3B2E] border-[#BCE5D3]',
+  navy: 'bg-[#0D3B2E] text-white border-[#0D3B2E]',
   green: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   amber: 'bg-amber-50 text-amber-800 border-amber-200',
   red: 'bg-rose-50 text-rose-700 border-rose-200',
@@ -36,7 +36,7 @@ export function Badge({
                 : tone === 'red'
                   ? 'bg-rose-500'
                   : tone === 'blue'
-                    ? 'bg-[#7C3AED]'
+                    ? 'bg-[#0D3B2E]'
                     : tone === 'navy'
                       ? 'bg-white'
                       : 'bg-slate-400'

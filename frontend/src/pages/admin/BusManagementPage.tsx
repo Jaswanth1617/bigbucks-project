@@ -146,7 +146,7 @@ export function BusManagementPage() {
       <Card padded={false} className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#F0ECF8] bg-[#FCFBFF] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+            <thead className="border-b border-[#E5ECE8] bg-[#F8FBFA] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">Bus</th>
                 <th className="px-4 py-3">Plate / Cap</th>
@@ -156,35 +156,35 @@ export function BusManagementPage() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F4F0FA]">
+            <tbody className="divide-y divide-[#ECF2EF]">
               {buses.map((b) => (
-                <tr key={b.id} className="hover:bg-[#FCFBFF]">
+                <tr key={b.id} className="hover:bg-[#F8FBFA]">
                   <td className="px-4 py-3.5">
                     <div className="flex items-center gap-2.5">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3EEFF] text-[#7C3AED]">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E0F5EC] text-[#0D3B2E]">
                         <BusIcon className="h-4 w-4" />
                       </div>
                       <div>
-                        <p className="font-bold text-[#1E1B4B]">{b.busNumber}</p>
+                        <p className="font-bold text-[#0C211B]">{b.busNumber}</p>
                         <p className="text-[11px] text-[#64748B]">{b.busName}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-4 py-3.5">
-                    <p className="font-mono text-[11px] text-[#1E1B4B]">{b.registrationPlate || '—'}</p>
+                    <p className="font-mono text-[11px] text-[#0C211B]">{b.registrationPlate || '—'}</p>
                     <p className="text-[10px] text-[#64748B]">{b.capacity} seats</p>
                   </td>
                   <td className="px-4 py-3.5">
                     {b.currentRoute ? (
                       <div>
-                        <p className="font-semibold text-[#4C1D95]">{b.currentRoute.routeCode}</p>
+                        <p className="font-semibold text-[#0D3B2E]">{b.currentRoute.routeCode}</p>
                         <p className="text-[10px] text-[#64748B]">{b.currentRoute.name}</p>
                       </div>
                     ) : (
                       <span className="text-amber-700">Unassigned</span>
                     )}
                   </td>
-                  <td className="px-4 py-3.5 text-[#1E1B4B]">
+                  <td className="px-4 py-3.5 text-[#0C211B]">
                     {b.activeDriver ? b.activeDriver.driverName : <span className="text-amber-700">Unassigned</span>}
                   </td>
                   <td className="px-4 py-3.5">
@@ -201,7 +201,7 @@ export function BusManagementPage() {
                     <div className="flex justify-end gap-1.5">
                       <button
                         onClick={() => openEdit(b)}
-                        className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-[#F3EEFF] hover:text-[#7C3AED]"
+                        className="cursor-pointer rounded-lg p-1.5 text-[#475569] hover:bg-[#E0F5EC] hover:text-[#0D3B2E]"
                         title="Edit"
                       >
                         <Pencil className="h-3.5 w-3.5" />

@@ -108,13 +108,13 @@ export function ActiveTripsPage() {
         />
       </div>
 
-      <div className="mb-3 inline-flex rounded-xl border border-[#ECE8F6] bg-white p-1">
+      <div className="mb-3 inline-flex rounded-xl border border-[#DCE6E1] bg-white p-1">
         {(['ALL', 'ACTIVE', 'PAUSED', 'COMPLETED'] as const).map((st) => (
           <button
             key={st}
             onClick={() => setFilter(st)}
             className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
-              filter === st ? 'bg-[#7C3AED] text-white' : 'text-[#475569] hover:bg-[#FAFAFE]'
+              filter === st ? 'bg-[#0D3B2E] text-white' : 'text-[#475569] hover:bg-[#F4F7F5]'
             }`}
           >
             {st}
@@ -125,7 +125,7 @@ export function ActiveTripsPage() {
       <Card padded={false} className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#F0ECF8] bg-[#FCFBFF] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+            <thead className="border-b border-[#E5ECE8] bg-[#F8FBFA] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
               <tr>
                 <th className="px-4 py-3">Bus</th>
                 <th className="px-4 py-3">Driver / Route</th>
@@ -135,19 +135,19 @@ export function ActiveTripsPage() {
                 <th className="px-4 py-3 text-right">Control</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F4F0FA]">
+            <tbody className="divide-y divide-[#ECF2EF]">
               {trips.map((t) => (
-                <tr key={t.id} className="hover:bg-[#FCFBFF]">
+                <tr key={t.id} className="hover:bg-[#F8FBFA]">
                   <td className="px-4 py-3">
-                    <p className="font-bold text-[#1E1B4B]">{t.busNumber}</p>
+                    <p className="font-bold text-[#0C211B]">{t.busNumber}</p>
                     <p className="text-[10px] text-[#64748B]">{t.busName}</p>
                   </td>
                   <td className="px-4 py-3">
-                    <p className="font-semibold text-[#1E1B4B]">{t.driverName}</p>
+                    <p className="font-semibold text-[#0C211B]">{t.driverName}</p>
                     <p className="text-[10px] text-[#64748B]">{t.routeCode} · {t.routeName}</p>
                   </td>
                   <td className="px-4 py-3">
-                    <p className="font-medium text-[#1E1B4B]">{t.nextStopName || '—'}</p>
+                    <p className="font-medium text-[#0C211B]">{t.nextStopName || '—'}</p>
                     <p className="text-[10px] text-[#64748B]">{formatSpeedKmh(t.speedMps)} · {t.locationPoints} pts</p>
                   </td>
                   <td className="px-4 py-3 text-[#475569]">
@@ -160,7 +160,7 @@ export function ActiveTripsPage() {
                         href={`https://www.google.com/maps?q=${t.lat},${t.lng}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-0.5 inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#7C3AED] hover:underline"
+                        className="mt-0.5 inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#0D3B2E] hover:underline"
                       >
                         {t.lat.toFixed(4)}, {t.lng.toFixed(4)} <ExternalLink className="h-2.5 w-2.5" />
                       </a>

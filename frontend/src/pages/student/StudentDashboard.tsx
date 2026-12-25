@@ -482,7 +482,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
       return [
         {
           id: 'student-to-stop-nav',
-          color: catchUpPlan.recommendedStop?.catchStatus === 'CAN_CATCH' ? '#10B981' : '#7C3AED',
+          color: catchUpPlan.recommendedStop?.catchStatus === 'CAN_CATCH' ? '#10B981' : '#0D3B2E',
           points: catchUpPlan.navigationPolyline,
           weight: 5,
           opacity: 0.92,
@@ -702,7 +702,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
       <Card padded={false} className="mb-5 p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3EEFF] text-[#7C3AED]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E0F5EC] text-[#0D3B2E]">
               <MapPin className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -710,7 +710,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                 Selected Bus Stop
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                <p className="truncate text-sm font-bold text-[#1E1B4B]">
+                <p className="truncate text-sm font-bold text-[#0C211B]">
                   {selectedStop ? selectedStop.stopName : 'Choose a stop'}
                 </p>
                 {selectedStop && (
@@ -727,7 +727,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
 
           <button
             onClick={() => setStopPickerOpen((v) => !v)}
-            className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#ECE8F6] bg-[#FAFAFE] px-4 py-2 text-xs font-semibold text-[#4C1D95] transition-colors hover:border-[#7C3AED] hover:bg-[#F3EEFF]"
+            className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#DCE6E1] bg-[#F4F7F5] px-4 py-2 text-xs font-semibold text-[#0D3B2E] transition-colors hover:border-[#0D3B2E] hover:bg-[#E0F5EC]"
           >
             <Search className="h-3.5 w-3.5" />
             {stopPickerOpen ? 'Hide stop picker' : 'Change / Search stop'}
@@ -741,7 +741,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
         )}
 
         {/* Popular stops pill row (myspot style — scrollable on tiny phones) */}
-        <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto border-t border-[#F0ECF8] pt-3 sm:flex-wrap sm:overflow-visible">
+        <div className="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto border-t border-[#E5ECE8] pt-3 sm:flex-wrap sm:overflow-visible">
           <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-wider text-[#94A3B8]">
             Popular:
           </span>
@@ -765,8 +765,8 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                 }}
                 className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3 py-1 text-[11px] font-semibold transition-all ${
                   active
-                    ? 'border-[#7C3AED] bg-[#7C3AED] text-white shadow-sm shadow-[#7C3AED]/25'
-                    : 'border-[#E6E1F5] bg-white text-[#475569] hover:border-[#C4B5FD] hover:bg-[#F3EEFF] hover:text-[#4C1D95]'
+                    ? 'border-[#0D3B2E] bg-[#0D3B2E] text-white shadow-sm shadow-[#0D3B2E]/25'
+                    : 'border-[#D6E4DD] bg-white text-[#475569] hover:border-[#8ED1B4] hover:bg-[#E0F5EC] hover:text-[#0D3B2E]'
                 }`}
               >
                 {s.stopName.length > 18 ? s.stopName.slice(0, 18) + '…' : s.stopName}
@@ -776,7 +776,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
         </div>
 
         {stopPickerOpen && (
-          <div className="mt-4 border-t border-[#F0ECF8] pt-4">
+          <div className="mt-4 border-t border-[#E5ECE8] pt-4">
             <div className="relative mb-3">
               <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#64748B]" />
               <input
@@ -784,7 +784,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by stop name, landmark, or route (e.g. OMR, Tambaram, Navalur)…"
-                className="w-full rounded-xl border border-[#E4DDF4] bg-white py-2 pl-9 pr-3 text-sm text-[#1E1B4B] placeholder:text-[#94A3B8] focus:border-[#7C3AED] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/15"
+                className="w-full rounded-xl border border-[#D1DFD8] bg-white py-2 pl-9 pr-3 text-sm text-[#0C211B] placeholder:text-[#94A3B8] focus:border-[#0D3B2E] focus:outline-none focus:ring-2 focus:ring-[#0D3B2E]/15"
               />
             </div>
             <div className="grid max-h-60 grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
@@ -800,18 +800,18 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                     }}
                     className={`flex cursor-pointer items-center justify-between rounded-xl border p-3 text-left transition-all ${
                       isSelected
-                        ? 'border-[#7C3AED] bg-[#F3EEFF]'
-                        : 'border-[#F0ECF8] bg-white hover:border-[#C4B5FD] hover:bg-[#FCFBFF]'
+                        ? 'border-[#0D3B2E] bg-[#E0F5EC]'
+                        : 'border-[#E5ECE8] bg-white hover:border-[#8ED1B4] hover:bg-[#F8FBFA]'
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-[#1E1B4B]">{s.stopName}</p>
+                      <p className="truncate text-xs font-bold text-[#0C211B]">{s.stopName}</p>
                       <p className="truncate text-[11px] text-[#64748B]">
                         {s.routeCode} · {directionLabel(s.routeDirection)}
                       </p>
                     </div>
                     {s.distanceMeters !== null && s.distanceMeters !== undefined ? (
-                      <span className="ml-2 shrink-0 text-[11px] font-semibold text-[#7C3AED]">
+                      <span className="ml-2 shrink-0 text-[11px] font-semibold text-[#0D3B2E]">
                         {formatDistance(s.distanceMeters)}
                       </span>
                     ) : (
@@ -845,18 +845,18 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
               className={`overflow-hidden rounded-2xl border p-4 shadow-sm ${
                 catchUpPlan.notification.type === 'MISSED_BUS'
                   ? 'border-amber-300 bg-amber-50/90'
-                  : 'border-[#DDD6FE] bg-white'
+                  : 'border-[#BCE5D3] bg-white'
               }`}
             >
               <div className="flex items-start gap-2.5">
                 {catchUpPlan.notification.type === 'MISSED_BUS' ? (
                   <BellRing className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
                 ) : (
-                  <Footprints className="mt-0.5 h-5 w-5 shrink-0 text-[#7C3AED]" />
+                  <Footprints className="mt-0.5 h-5 w-5 shrink-0 text-[#0D3B2E]" />
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#1E1B4B]">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#0C211B]">
                       {catchUpPlan.notification.type === 'MISSED_BUS'
                         ? 'Missed Bus · Shortest Catch Route'
                         : 'Shortest Arrival Route'}
@@ -879,7 +879,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                       </Badge>
                     )}
                   </div>
-                  <p className="mt-1 text-xs font-bold text-[#1E1B4B]">
+                  <p className="mt-1 text-xs font-bold text-[#0C211B]">
                     {catchUpPlan.notification.title}
                   </p>
                   <p className="mt-0.5 text-[11px] leading-relaxed text-[#475569]">
@@ -889,29 +889,29 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
               </div>
 
               {catchUpPlan.recommendedStop && (
-                <div className="mt-3 rounded-xl border border-[#ECE8F6] bg-white p-3">
+                <div className="mt-3 rounded-xl border border-[#DCE6E1] bg-white p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#1E1B4B]">
+                    <span className="font-bold text-[#0C211B]">
                       Best Stop: {catchUpPlan.recommendedStop.stopName}
                     </span>
-                    <span className="text-[11px] font-semibold text-[#7C3AED]">
+                    <span className="text-[11px] font-semibold text-[#0D3B2E]">
                       {formatDistance(catchUpPlan.recommendedStop.studentDistanceMeters)} walk
                     </span>
                   </div>
                   <div className="mt-2 grid grid-cols-3 gap-2 text-center text-[11px]">
-                    <div className="rounded-lg bg-[#FAFAFE] p-2">
+                    <div className="rounded-lg bg-[#F4F7F5] p-2">
                       <p className="text-[9px] font-bold uppercase text-[#64748B]">Your Walk</p>
-                      <p className="font-bold text-[#1E1B4B]">
+                      <p className="font-bold text-[#0C211B]">
                         {formatSecondsShort(catchUpPlan.recommendedStop.studentEtaSeconds)}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-[#FAFAFE] p-2">
+                    <div className="rounded-lg bg-[#F4F7F5] p-2">
                       <p className="text-[9px] font-bold uppercase text-[#64748B]">Bus ETA</p>
-                      <p className="font-bold text-[#7C3AED]">
+                      <p className="font-bold text-[#0D3B2E]">
                         {catchUpPlan.bus ? formatSecondsShort(catchUpPlan.recommendedStop.busEtaSeconds) : '—'}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-[#FAFAFE] p-2">
+                    <div className="rounded-lg bg-[#F4F7F5] p-2">
                       <p className="text-[9px] font-bold uppercase text-[#64748B]">Margin</p>
                       <p
                         className={`font-bold ${
@@ -947,7 +947,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                       href={`https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=${catchUpPlan.recommendedStop.latitude},${catchUpPlan.recommendedStop.longitude}&travelmode=walking`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#DDD6FE] bg-[#F3EEFF] px-3 py-2 text-xs font-bold text-[#4C1D95] transition-colors hover:bg-[#EDE9FE]"
+                      className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#BCE5D3] bg-[#E0F5EC] px-3 py-2 text-xs font-bold text-[#0D3B2E] transition-colors hover:bg-[#CDEEDF]"
                     >
                       Open Walking Directions in Google Maps <ExternalLink className="h-3.5 w-3.5" />
                     </a>
@@ -970,11 +970,11 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                           className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-[11px] ${
                             isRec
                               ? 'border-emerald-300 bg-emerald-50'
-                              : 'border-[#F0ECF8] bg-white'
+                              : 'border-[#E5ECE8] bg-white'
                           }`}
                         >
                           <div className="min-w-0">
-                            <p className="truncate font-bold text-[#1E1B4B]">
+                            <p className="truncate font-bold text-[#0C211B]">
                               {st.sequenceOrder}. {st.stopName}
                             </p>
                             <p className="text-[10px] text-[#64748B]">
@@ -1013,7 +1013,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
               <Card>
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-sm font-bold text-[#1E1B4B]">
+                    <h2 className="text-sm font-bold text-[#0C211B]">
                       {activeRoute.name}
                     </h2>
                     <p className="text-[11px] text-[#64748B]">
@@ -1037,19 +1037,19 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                         }}
                         className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-all ${
                           isSel
-                            ? 'border-[#7C3AED] bg-[#7C3AED] text-white shadow-sm'
+                            ? 'border-[#0D3B2E] bg-[#0D3B2E] text-white shadow-sm'
                             : isCollege
                               ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                              : 'border-[#ECE8F6] bg-[#FCFBFF] text-[#1E1B4B] hover:border-[#C4B5FD] hover:bg-[#F3EEFF]'
+                              : 'border-[#DCE6E1] bg-[#F8FBFA] text-[#0C211B] hover:border-[#8ED1B4] hover:bg-[#E0F5EC]'
                         }`}
                       >
                         <span
                           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                             isSel
-                              ? 'bg-white text-[#7C3AED]'
+                              ? 'bg-white text-[#0D3B2E]'
                               : isCollege
                                 ? 'bg-emerald-600 text-white'
-                                : 'bg-[#F3EEFF] text-[#7C3AED]'
+                                : 'bg-[#E0F5EC] text-[#0D3B2E]'
                           }`}
                         >
                           {st.sequenceOrder}
@@ -1057,7 +1057,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                         <div className="min-w-0">
                           <p className="font-bold leading-tight">{st.stopName}</p>
                           {st.landmark && (
-                            <p className={`text-[10px] ${isSel ? 'text-violet-100' : 'text-[#64748B]'}`}>
+                            <p className={`text-[10px] ${isSel ? 'text-[#E0F5EC]' : 'text-[#64748B]'}`}>
                               {st.landmark.split('·')[0].trim()}
                             </p>
                           )}
@@ -1074,18 +1074,18 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
           <Card>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <RouteIcon className="h-4 w-4 text-[#7C3AED]" />
-                <h2 className="text-sm font-bold text-[#1E1B4B]">All College Bus Routes</h2>
+                <RouteIcon className="h-4 w-4 text-[#0D3B2E]" />
+                <h2 className="text-sm font-bold text-[#0C211B]">All College Bus Routes</h2>
                 <Badge tone="blue">{filteredRoutes.length} Found</Badge>
               </div>
               <div className="relative w-full sm:w-64">
-                <Search className="absolute left-3 top-2 h-3.5 w-3.5 text-[#7C3AED]" />
+                <Search className="absolute left-3 top-2 h-3.5 w-3.5 text-[#0D3B2E]" />
                 <input
                   type="text"
                   value={routeSearchQuery}
                   onChange={(e) => setRouteSearchQuery(e.target.value)}
                   placeholder="Search route no., area, or stop…"
-                  className="w-full rounded-full border border-[#E4DDF4] bg-[#FCFBFF] py-1.5 pl-8 pr-3 text-xs text-[#1E1B4B] placeholder:text-[#94A3B8] focus:border-[#7C3AED] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/15"
+                  className="w-full rounded-full border border-[#D1DFD8] bg-[#F8FBFA] py-1.5 pl-8 pr-3 text-xs text-[#0C211B] placeholder:text-[#94A3B8] focus:border-[#0D3B2E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D3B2E]/15"
                 />
               </div>
             </div>
@@ -1101,17 +1101,17 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                   }}
                   className={`cursor-pointer rounded-xl border p-3 text-left transition-all ${
                     selectedStop?.routeId === r.id
-                      ? 'border-[#7C3AED] bg-[#F3EEFF]/70 ring-1 ring-[#DDD6FE]'
-                      : 'border-[#F0ECF8] bg-[#FCFBFF] hover:border-[#C4B5FD] hover:bg-white'
+                      ? 'border-[#0D3B2E] bg-[#E0F5EC]/70 ring-1 ring-[#BCE5D3]'
+                      : 'border-[#E5ECE8] bg-[#F8FBFA] hover:border-[#8ED1B4] hover:bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-[#4C1D95]">{r.routeCode}</span>
+                    <span className="text-xs font-extrabold text-[#0D3B2E]">{r.routeCode}</span>
                     <Badge tone={r.direction === 'TO_COLLEGE' ? 'blue' : 'slate'}>
                       {directionLabel(r.direction)}
                     </Badge>
                   </div>
-                  <p className="mt-1 truncate text-xs font-bold text-[#1E1B4B]">{r.name}</p>
+                  <p className="mt-1 truncate text-xs font-bold text-[#0C211B]">{r.name}</p>
                   <p className="mt-0.5 truncate text-[11px] text-[#64748B]">
                     {r.stops.length} stops · {r.stops[0]?.landmark?.split('·')[0]?.trim() || '7:15 AM arrival'}
                   </p>
@@ -1135,7 +1135,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                 <div
                   className={`rounded-2xl border p-4 shadow-sm ${
                     activeWaitRequest.status === 'PENDING'
-                      ? 'border-[#7C3AED]/40 bg-[#F3EEFF]'
+                      ? 'border-[#0D3B2E]/40 bg-[#E0F5EC]'
                       : activeWaitRequest.status === 'ACCEPTED'
                         ? 'border-emerald-200 bg-emerald-50'
                         : activeWaitRequest.status === 'DECLINED'
@@ -1146,7 +1146,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-start gap-2.5">
                       {activeWaitRequest.status === 'PENDING' && (
-                        <Timer className="mt-0.5 h-5 w-5 shrink-0 text-[#7C3AED]" />
+                        <Timer className="mt-0.5 h-5 w-5 shrink-0 text-[#0D3B2E]" />
                       )}
                       {activeWaitRequest.status === 'ACCEPTED' && (
                         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
@@ -1158,7 +1158,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                         <Clock className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" />
                       )}
                       <div>
-                        <p className="text-xs font-bold text-[#1E1B4B]">
+                        <p className="text-xs font-bold text-[#0C211B]">
                           {activeWaitRequest.status === 'PENDING'
                             ? `Wait request sent to ${activeWaitRequest.busNumber}`
                             : activeWaitRequest.status === 'ACCEPTED'
@@ -1187,8 +1187,8 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
 
               {/* FIRST ARRIVING BUS Card */}
               {firstBus ? (
-                <div className="overflow-hidden rounded-2xl border-2 border-[#7C3AED] bg-white shadow-[0_12px_30px_-12px_rgba(124,58,237,0.28)]">
-                  <div className="flex items-center justify-between bg-[#7C3AED] px-4 py-2 text-white">
+                <div className="overflow-hidden rounded-2xl border-2 border-[#0D3B2E] bg-white shadow-[0_12px_30px_-12px_rgba(13,59,46,0.28)]">
+                  <div className="flex items-center justify-between bg-[#0D3B2E] px-4 py-2 text-white">
                     <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider">
                       <Bus className="h-3.5 w-3.5" />
                       First Arriving Bus
@@ -1208,14 +1208,14 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                   <div className="p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-lg font-extrabold tracking-tight text-[#1E1B4B]">
+                        <p className="text-lg font-extrabold tracking-tight text-[#0C211B]">
                           {firstBus.busNumber}{' '}
                           <span className="text-sm font-semibold text-[#64748B]">· {firstBus.busName}</span>
                         </p>
                         <p className="mt-0.5 text-xs text-[#64748B]">{firstBus.routeName}</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-xl font-extrabold text-[#7C3AED]">
+                        <p className="text-xl font-extrabold text-[#0D3B2E]">
                           {formatSecondsShort(firstBus.etaSeconds)}
                         </p>
                         <p className="text-[11px] font-medium text-[#64748B]">
@@ -1224,24 +1224,24 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                       </div>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl bg-[#FAFAFE] p-3 text-xs">
+                    <div className="mt-4 grid grid-cols-2 gap-2.5 rounded-xl bg-[#F4F7F5] p-3 text-xs">
                       <div>
                         <p className="text-[10px] font-semibold uppercase text-[#64748B]">Next Stop</p>
-                        <p className="mt-0.5 truncate font-semibold text-[#1E1B4B]">
+                        <p className="mt-0.5 truncate font-semibold text-[#0C211B]">
                           {firstBus.nextStopName ?? '—'}
                         </p>
                       </div>
                       <div>
                         <p className="text-[10px] font-semibold uppercase text-[#64748B]">Speed / Updated</p>
-                        <p className="mt-0.5 font-semibold text-[#1E1B4B]">
+                        <p className="mt-0.5 font-semibold text-[#0C211B]">
                           {formatSpeedKmh(firstBus.speedMps)} · {formatRelativeTime(firstBus.lastLocationAt)}
                         </p>
                       </div>
                       {firstBus.currentLat !== null && firstBus.currentLng !== null && (
-                        <div className="col-span-2 flex items-center justify-between border-t border-[#ECE8F6] pt-2">
+                        <div className="col-span-2 flex items-center justify-between border-t border-[#DCE6E1] pt-2">
                           <div>
                             <p className="text-[10px] font-semibold uppercase text-[#64748B]">Live Bus Coordinates</p>
-                            <p className="font-mono text-[11px] font-semibold text-[#4C1D95]">
+                            <p className="font-mono text-[11px] font-semibold text-[#0D3B2E]">
                               {firstBus.currentLat.toFixed(5)}, {firstBus.currentLng.toFixed(5)}
                             </p>
                           </div>
@@ -1249,7 +1249,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                             href={`https://www.google.com/maps?q=${firstBus.currentLat},${firstBus.currentLng}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#7C3AED] shadow-xs ring-1 ring-[#ECE8F6] hover:bg-[#F3EEFF]"
+                            className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0D3B2E] shadow-xs ring-1 ring-[#DCE6E1] hover:bg-[#E0F5EC]"
                           >
                             Google Maps <ExternalLink className="h-3 w-3" />
                           </a>
@@ -1263,8 +1263,8 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
 
                     {/* Special 1-Min Wait Request Button (shown only when conditions met) */}
                     {mode === 'STUDENT' && eligibility?.eligible && eligibility.targetBus?.tripId === firstBus.tripId && (
-                      <div className="mt-3 rounded-xl border border-[#DDD6FE] bg-[#F3EEFF] p-3">
-                        <div className="mb-2 flex items-center justify-between text-[11px] text-[#4C1D95]">
+                      <div className="mt-3 rounded-xl border border-[#BCE5D3] bg-[#E0F5EC] p-3">
+                        <div className="mb-2 flex items-center justify-between text-[11px] text-[#0D3B2E]">
                           <span className="font-semibold">
                             Your walk: ~{Math.max(1, Math.round((eligibility.studentWalkEtaSeconds ?? 120) / 60))} min
                           </span>
@@ -1289,7 +1289,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
 
                     {/* Helpful reason when student has location enabled but wait button isn't active */}
                     {mode === 'STUDENT' && userLocation && eligibility && !eligibility.eligible && !activeWaitRequest && eligibility.reason && (
-                      <p className="mt-3 rounded-xl border border-[#F0ECF8] bg-[#FCFBFF] px-3 py-2 text-[11px] text-[#64748B]">
+                      <p className="mt-3 rounded-xl border border-[#E5ECE8] bg-[#F8FBFA] px-3 py-2 text-[11px] text-[#64748B]">
                         Wait request unavailable: {eligibility.reason}
                       </p>
                     )}
@@ -1344,17 +1344,17 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
               {/* NEXT ARRIVING BUSES */}
               {nextBuses.length > 0 && (
                 <Card padded={false} className="overflow-hidden">
-                  <div className="border-b border-[#F0ECF8] bg-[#FCFBFF] px-4 py-2.5">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#4C1D95]">
+                  <div className="border-b border-[#E5ECE8] bg-[#F8FBFA] px-4 py-2.5">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#0D3B2E]">
                       Next Arriving Buses ({nextBuses.length})
                     </h3>
                   </div>
-                  <div className="divide-y divide-[#F4F0FA]">
+                  <div className="divide-y divide-[#ECF2EF]">
                     {nextBuses.map((bus) => (
                       <div key={bus.tripId} className="flex items-center justify-between gap-3 px-4 py-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-[#1E1B4B]">{bus.busNumber}</span>
+                            <span className="text-sm font-bold text-[#0C211B]">{bus.busNumber}</span>
                             <span className="truncate text-xs text-[#64748B]">{bus.busName}</span>
                             {bus.isSimulated && <Badge tone="amber">SIM</Badge>}
                           </div>
@@ -1364,20 +1364,20 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                           </p>
                         </div>
                         <div className="flex shrink-0 flex-col items-end gap-1">
-                          <span className="text-sm font-bold text-[#4C1D95]">
+                          <span className="text-sm font-bold text-[#0D3B2E]">
                             {formatSecondsShort(bus.etaSeconds)}
                           </span>
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => focusBus(bus.currentLat, bus.currentLng)}
-                              className="cursor-pointer text-[11px] font-semibold text-[#7C3AED] hover:underline"
+                              className="cursor-pointer text-[11px] font-semibold text-[#0D3B2E] hover:underline"
                             >
                               Locate
                             </button>
                             {bus.currentLat !== null && bus.currentLng !== null && (
                               <button
                                 onClick={() => void shareBusLocation(bus.busNumber, bus.currentLat, bus.currentLng, bus.isSimulated)}
-                                className="cursor-pointer text-[11px] font-semibold text-[#64748B] hover:text-[#7C3AED]"
+                                className="cursor-pointer text-[11px] font-semibold text-[#64748B] hover:text-[#0D3B2E]"
                                 title="Share live bus location"
                               >
                                 <Share2 className="h-3 w-3" />
@@ -1394,7 +1394,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
               {/* PASSED / MISSED / STALE / OPPOSITE DIRECTION */}
               {otherBuses.length > 0 && (
                 <Card padded={false} className="overflow-hidden">
-                  <div className="border-b border-[#F0ECF8] px-4 py-2.5">
+                  <div className="border-b border-[#E5ECE8] px-4 py-2.5">
                     <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                       Excluded / Unavailable Buses ({otherBuses.length})
                     </h3>
@@ -1444,7 +1444,7 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
                           {bus.status === 'MISSED' && (
                             <button
                               onClick={() => handleUndoMissed(bus.tripId)}
-                              className="cursor-pointer rounded p-1 text-[#7C3AED] hover:bg-[#F3EEFF]"
+                              className="cursor-pointer rounded p-1 text-[#0D3B2E] hover:bg-[#E0F5EC]"
                               title="Undo missed"
                             >
                               <Undo2 className="h-3.5 w-3.5" />
@@ -1459,8 +1459,8 @@ export function StudentDashboard({ mode = 'STUDENT' }: { mode?: 'STUDENT' | 'TEA
 
               {/* Privacy Note */}
               {mode === 'STUDENT' && (
-                <div className="flex items-start gap-2 rounded-xl border border-[#ECE8F6] bg-[#FCFBFF] p-3 text-[11px] text-[#64748B]">
-                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7C3AED]" />
+                <div className="flex items-start gap-2 rounded-xl border border-[#DCE6E1] bg-[#F8FBFA] p-3 text-[11px] text-[#64748B]">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0D3B2E]" />
                   <span>
                     Your location is used only in your browser to suggest the nearest stop and verify wait-request walking time. It is never continuously tracked or stored.
                   </span>

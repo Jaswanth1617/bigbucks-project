@@ -13,13 +13,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    'bg-[#7C3AED] text-white hover:bg-[#6D28D9] active:scale-[0.99] shadow-sm shadow-[#7C3AED]/20 border border-transparent',
+    'bg-[#0D3B2E] text-white hover:bg-[#092B21] active:scale-[0.99] shadow-sm shadow-[#0D3B2E]/20 border border-transparent',
   secondary:
-    'bg-[#F3EEFF] text-[#4C1D95] hover:bg-[#EDE9FE] active:scale-[0.99] border border-[#DDD6FE]',
+    'bg-[#E0F5EC] text-[#0D3B2E] hover:bg-[#CDEEDF] active:scale-[0.99] border border-[#BCE5D3]',
   outline:
-    'bg-white text-[#1E1B4B] hover:bg-[#FAFAFE] active:scale-[0.99] border border-[#E4DDF4]',
+    'bg-white text-[#0C211B] hover:bg-[#F4F7F5] active:scale-[0.99] border border-[#D1DFD8]',
   ghost:
-    'bg-transparent text-[#475569] hover:bg-[#F3EEFF] hover:text-[#4C1D95] border border-transparent',
+    'bg-transparent text-[#475569] hover:bg-[#E0F5EC] hover:text-[#0D3B2E] border border-transparent',
   danger:
     'bg-rose-600 text-white hover:bg-rose-700 active:scale-[0.99] border border-transparent shadow-sm shadow-rose-600/15',
 };
@@ -43,7 +43,7 @@ export function Button({
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex cursor-pointer items-center justify-center font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]/40 disabled:cursor-not-allowed disabled:opacity-55 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D3B2E]/40 disabled:cursor-not-allowed disabled:opacity-55 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...rest}
     >
       {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : icon}

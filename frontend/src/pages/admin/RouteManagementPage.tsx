@@ -56,7 +56,7 @@ export function RouteManagementPage() {
     name: '',
     description: '',
     direction: 'TO_COLLEGE',
-    colorHex: '#7C3AED',
+    colorHex: '#0D3B2E',
     busId: '',
   });
 
@@ -184,7 +184,7 @@ export function RouteManagementPage() {
         }),
       });
       setCreateOpen(false);
-      setNewRoute({ routeCode: '', name: '', description: '', direction: 'TO_COLLEGE', colorHex: '#7C3AED', busId: '' });
+      setNewRoute({ routeCode: '', name: '', description: '', direction: 'TO_COLLEGE', colorHex: '#0D3B2E', busId: '' });
       await load();
       setSelectedRouteId(res.route.id);
       notify('success', 'Route created', 'Click on the map or search to add stops.');
@@ -229,8 +229,8 @@ export function RouteManagementPage() {
                 onClick={() => setSelectedRouteId(r.id)}
                 className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-all ${
                   selectedRouteId === r.id
-                    ? 'border-[#7C3AED] bg-[#F3EEFF] text-[#7C3AED]'
-                    : 'border-[#ECE8F6] bg-white text-[#475569] hover:border-[#C4B5FD]'
+                    ? 'border-[#0D3B2E] bg-[#E0F5EC] text-[#0D3B2E]'
+                    : 'border-[#DCE6E1] bg-white text-[#475569] hover:border-[#8ED1B4]'
                 }`}
               >
                 <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: r.colorHex }} />
@@ -269,7 +269,7 @@ export function RouteManagementPage() {
                   value={geoQuery}
                   onChange={(e) => setGeoQuery(e.target.value)}
                   placeholder="Search a location to add as a stop (e.g. Adyar Signal, Chennai)…"
-                  className="w-full rounded-xl border border-[#E4DDF4] bg-white py-2 pl-9 pr-3 text-sm text-[#1E1B4B] placeholder:text-[#94A3B8] focus:border-[#7C3AED] focus:outline-none"
+                  className="w-full rounded-xl border border-[#D1DFD8] bg-white py-2 pl-9 pr-3 text-sm text-[#0C211B] placeholder:text-[#94A3B8] focus:border-[#0D3B2E] focus:outline-none"
                 />
               </div>
               <Button type="submit" variant="secondary" loading={searchingGeo}>
@@ -278,11 +278,11 @@ export function RouteManagementPage() {
             </form>
 
             {geoResults.length > 0 && (
-              <div className="mt-3 max-h-44 space-y-1.5 overflow-y-auto border-t border-[#F0ECF8] pt-3">
+              <div className="mt-3 max-h-44 space-y-1.5 overflow-y-auto border-t border-[#E5ECE8] pt-3">
                 {geoResults.map((hit, i) => (
-                  <div key={i} className="flex items-center justify-between gap-2 rounded-xl border border-[#F0ECF8] bg-[#FCFBFF] px-3 py-2">
+                  <div key={i} className="flex items-center justify-between gap-2 rounded-xl border border-[#E5ECE8] bg-[#F8FBFA] px-3 py-2">
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-[#1E1B4B]">{hit.name}</p>
+                      <p className="truncate text-xs font-bold text-[#0C211B]">{hit.name}</p>
                       <p className="truncate text-[10px] text-[#64748B]">{hit.displayName}</p>
                     </div>
                     <Button
@@ -326,7 +326,7 @@ export function RouteManagementPage() {
               sequenceOrder: idx + 1,
               lat: s.latitude,
               lng: s.longitude,
-              routeColor: selectedRoute?.colorHex ?? '#7C3AED',
+              routeColor: selectedRoute?.colorHex ?? '#0D3B2E',
               landmark: s.landmark,
             }))}
             focusPoint={focusPoint}
@@ -347,8 +347,8 @@ export function RouteManagementPage() {
         <Card className="flex flex-col lg:col-span-5">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <RouteIcon className="h-4 w-4 text-[#7C3AED]" />
-              <h3 className="text-sm font-bold text-[#1E1B4B]">
+              <RouteIcon className="h-4 w-4 text-[#0D3B2E]" />
+              <h3 className="text-sm font-bold text-[#0C211B]">
                 {selectedRoute ? `${selectedRoute.routeCode} · Stop Sequence` : 'Stop Sequence'}
               </h3>
             </div>
@@ -356,31 +356,31 @@ export function RouteManagementPage() {
           </div>
 
           {draftStops.length === 0 ? (
-            <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-[#DDD6FE] bg-[#FCFBFF] p-8 text-center">
-              <MapPin className="mb-2 h-6 w-6 text-[#7C3AED]" />
-              <p className="text-xs font-bold text-[#1E1B4B]">No stops yet</p>
+            <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed border-[#BCE5D3] bg-[#F8FBFA] p-8 text-center">
+              <MapPin className="mb-2 h-6 w-6 text-[#0D3B2E]" />
+              <p className="text-xs font-bold text-[#0C211B]">No stops yet</p>
               <p className="mt-1 text-[11px] text-[#64748B]">Search a location or click directly on the map to add your first stop.</p>
             </div>
           ) : (
             <div className="max-h-[480px] space-y-2.5 overflow-y-auto pr-1">
               {draftStops.map((s, idx) => (
-                <div key={s.id ?? `draft-${idx}`} className="rounded-xl border border-[#ECE8F6] bg-[#FCFBFF] p-3">
+                <div key={s.id ?? `draft-${idx}`} className="rounded-xl border border-[#DCE6E1] bg-[#F8FBFA] p-3">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#7C3AED] text-[11px] font-bold text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0D3B2E] text-[11px] font-bold text-white">
                       {idx + 1}
                     </span>
                     <input
                       type="text"
                       value={s.stopName}
                       onChange={(e) => updateStop(idx, { stopName: e.target.value })}
-                      className="min-w-0 flex-1 rounded-lg border border-[#E4DDF4] bg-white px-2.5 py-1 text-xs font-bold text-[#1E1B4B] focus:border-[#7C3AED] focus:outline-none"
+                      className="min-w-0 flex-1 rounded-lg border border-[#D1DFD8] bg-white px-2.5 py-1 text-xs font-bold text-[#0C211B] focus:border-[#0D3B2E] focus:outline-none"
                       placeholder="Stop name"
                     />
                     <div className="flex shrink-0 items-center gap-0.5">
                       <button
                         onClick={() => moveStop(idx, -1)}
                         disabled={idx === 0}
-                        className="cursor-pointer rounded p-1 text-[#475569] hover:bg-[#F3EEFF] disabled:opacity-30"
+                        className="cursor-pointer rounded p-1 text-[#475569] hover:bg-[#E0F5EC] disabled:opacity-30"
                         title="Move up"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
@@ -388,7 +388,7 @@ export function RouteManagementPage() {
                       <button
                         onClick={() => moveStop(idx, 1)}
                         disabled={idx === draftStops.length - 1}
-                        className="cursor-pointer rounded p-1 text-[#475569] hover:bg-[#F3EEFF] disabled:opacity-30"
+                        className="cursor-pointer rounded p-1 text-[#475569] hover:bg-[#E0F5EC] disabled:opacity-30"
                         title="Move down"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
@@ -408,14 +408,14 @@ export function RouteManagementPage() {
                       value={s.landmark}
                       onChange={(e) => updateStop(idx, { landmark: e.target.value })}
                       placeholder="Landmark"
-                      className="col-span-2 rounded-lg border border-[#ECE8F6] bg-white px-2 py-1 text-[11px] text-[#475569] focus:border-[#7C3AED] focus:outline-none"
+                      className="col-span-2 rounded-lg border border-[#DCE6E1] bg-white px-2 py-1 text-[11px] text-[#475569] focus:border-[#0D3B2E] focus:outline-none"
                     />
                     <input
                       type="number"
                       value={s.expectedOffsetMins}
                       onChange={(e) => updateStop(idx, { expectedOffsetMins: e.target.value })}
                       placeholder="+min"
-                      className="rounded-lg border border-[#ECE8F6] bg-white px-2 py-1 text-[11px] text-[#475569] focus:border-[#7C3AED] focus:outline-none"
+                      className="rounded-lg border border-[#DCE6E1] bg-white px-2 py-1 text-[11px] text-[#475569] focus:border-[#0D3B2E] focus:outline-none"
                     />
                   </div>
                   <p className="mt-1.5 font-mono text-[10px] text-[#64748B]">
@@ -427,7 +427,7 @@ export function RouteManagementPage() {
           )}
 
           {selectedRoute && (
-            <div className="mt-4 border-t border-[#F0ECF8] pt-3">
+            <div className="mt-4 border-t border-[#E5ECE8] pt-3">
               <Button className="w-full" loading={savingStops} icon={<Save className="h-4 w-4" />} onClick={handleSaveStops}>
                 Save Ordered Stops & Recompute Road Route
               </Button>

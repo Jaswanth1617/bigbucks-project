@@ -16,7 +16,7 @@ export function connectSocket(): Socket {
   socketInstance = io(SOCKET_URL, {
     withCredentials: true,
     auth: token ? { token } : undefined,
-    transports: ['websocket', 'polling'],
+    transports: ['websocket'],
     reconnectionAttempts: 10,
     reconnectionDelay: 1500,
   });

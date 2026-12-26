@@ -39,6 +39,10 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
-export const corsOrigins = env.CORS_ORIGIN.split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
+export const corsOrigins = [
+  ...env.CORS_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean),
+  ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+  ...(process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`]
+    : []),
+];

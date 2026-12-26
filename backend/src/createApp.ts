@@ -18,9 +18,7 @@ const helmet: HelmetFactory =
   (helmetImport as unknown as { default?: HelmetFactory }).default ??
   (helmetImport as unknown as HelmetFactory);
 
-export function createApp() {
-  const app = express();
-
+export function configureApp(app: express.Express) {
   app.set('trust proxy', 1);
 
   app.use(

@@ -1,5 +1,6 @@
 import http from 'http';
-import { createApp } from './createApp.js';
+import express from 'express';
+import { configureApp } from './createApp.js';
 import { env } from './config/env.js';
 import { prisma, isUsingLocalStore } from './lib/prisma.js';
 import { initSocketServer } from './sockets/index.js';
@@ -8,7 +9,8 @@ import { pruneOldGpsHistory } from './services/tripService.js';
 import { stopAllSimulations, startDemoSimulatedFleet } from './services/simulatorService.js';
 import { ensureAllRoutePolylines } from './services/routing/index.js';
 
-const app = createApp();
+const app = express();
+configureApp(app);
 const server = http.createServer(app);
 initSocketServer(server);
 
